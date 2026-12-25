@@ -4,7 +4,7 @@
 
 **An instant web & mobile HTML5 arcade powered by Supabase and GitHub Pages—because app stores take a 30% cut and I have `$0.00` in server budget.** 📱🔥
 
-👉 **Play with it before anyone realizes there is no App Store here:** https://aaronpang496.github.io/NovaArcade/#
+👉 **Play with it before anyone realizes there is no App Store here:** https://aaronpang496.github.io/NovaArcade/
 
 ---
 
