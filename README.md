@@ -1,6 +1,6 @@
 # 🕹️ NovaArcade
 
-<a href="https://lounge.ai"><img src="https://lounge.ai" alt="Aaron Pang on AI Lounge" height="28"></a>
+<a href="https://lounge.ai"><img src="https://shields.io" alt="Aaron Pang on AI Lounge" height="28"></a>
 
 **An instant web & mobile HTML5 arcade powered by Supabase and GitHub Pages—because app stores take a 30% cut and I have `$0.00` in server budget.** 📱🔥
 
