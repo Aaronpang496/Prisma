@@ -947,6 +947,263 @@ body.light .obs-badge.idle { color: #475569; }
 @media (prefers-reduced-motion: reduce) {
 .obs-skel { animation: none; }
 }
+/* ===== Developer Platform (API keys, endpoints, docs): follows the seasonal / festival palette =====
+   Every colour comes from --dev-* variables that nfApplySeason() fills in from the
+   active season or festival theme plus the day / night mode. */
+.sidebar-dev-btn { border-color: rgba(52,211,153,.45); background: linear-gradient(135deg, rgba(16,185,129,.18), rgba(6,95,70,.22)); }
+.sidebar-dev-btn > i:first-child { background: linear-gradient(135deg, #34d399, #059669); }
+.sidebar-dev-btn:hover, .sidebar-dev-btn:active { border-color: #34d399; }
+#devPage {
+position: fixed; inset: 0; z-index: 97; display: none; flex-direction: column; overflow: hidden; color: var(--dev-text);
+background: radial-gradient(1100px 480px at 88% -12%, var(--dev-glow-1), transparent 62%), radial-gradient(820px 460px at -12% 112%, var(--dev-glow-2), transparent 60%), var(--dev-bg);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: left;
+}
+#devPage.open { display: flex; }
+#devPage button { cursor: pointer; }
+#devPage a { color: var(--dev-accent-ink); }
+#devPage [hidden] { display: none !important; }
+.dev-top {
+display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; flex-shrink: 0;
+padding: calc(12px + env(safe-area-inset-top)) 22px 12px; background: var(--dev-top-bg); border-bottom: 1px solid var(--dev-line);
+}
+.dev-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dev-back {
+display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; white-space: nowrap;
+border: 1px solid var(--dev-line-2); background: var(--dev-panel); color: var(--dev-text); font-size: 13px; font-weight: 700;
+}
+.dev-back:hover { border-color: var(--dev-accent); }
+.dev-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dev-logo {
+display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 9px; border-radius: 9px; flex-shrink: 0;
+font: 800 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-on-accent);
+background: linear-gradient(135deg, var(--dev-accent), var(--dev-accent-2)); box-shadow: 0 0 18px var(--dev-accent-line);
+}
+.dev-heading h2 { font-size: 19px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; margin: 0; }
+.dev-head-sub { font-size: 12px; color: var(--dev-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dev-tabs { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid var(--dev-line); background: var(--dev-inset); }
+.dev-tab { padding: 8px 15px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--dev-muted); white-space: nowrap; border: 1px solid transparent; }
+.dev-tab:hover { color: var(--dev-text); }
+.dev-tab.active { color: var(--dev-on-accent); background: linear-gradient(135deg, var(--dev-accent), var(--dev-accent-2)); box-shadow: 0 4px 14px var(--dev-accent-line); }
+.dev-body { flex: 1; min-height: 0; display: flex; }
+.dev-pane { flex: 1; min-width: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 22px calc(60px + env(safe-area-inset-bottom)); }
+.dev-wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.dev-card {
+background: linear-gradient(180deg, var(--dev-panel-hi), var(--dev-panel-lo)); border: 1px solid var(--dev-line);
+border-radius: 16px; padding: 18px 18px 16px; box-shadow: var(--dev-shadow); min-width: 0;
+}
+.dev-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -.1px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dev-card h3 .fa-solid, .dev-card h3 .fa-regular, .dev-card h3 .fa-brands { color: var(--dev-accent); font-size: 14px; }
+.dev-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--dev-muted); }
+.dev-card p:last-child { margin-bottom: 0; }
+.dev-lead { font-size: 14px; color: var(--dev-text) !important; }
+.dev-muted { color: var(--dev-muted); font-size: 12.5px; line-height: 1.55; }
+.dev-small { font-size: 12px; }
+.dev-mono, .dev-mask, .dev-inline-code {
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+.dev-inline-code { font-size: .92em; padding: 1px 6px; border-radius: 6px; background: var(--dev-accent-soft); color: var(--dev-accent-ink); border: 1px solid var(--dev-accent-line); white-space: normal; word-break: break-word; }
+.dev-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dev-hero-main { min-width: 220px; flex: 1; }
+.dev-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--dev-accent-ink); margin-bottom: 6px; }
+.dev-hero h3 { font-size: 20px; margin-bottom: 6px; }
+.dev-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; border: 1px solid transparent; }
+.dev-badge.active, .dev-badge.ok, .dev-badge.operational { color: var(--dev-accent-ink); background: var(--dev-accent-soft); border-color: var(--dev-accent-line); }
+.dev-badge.revoked, .dev-badge.down, .dev-badge.err { color: var(--dev-red-ink); background: var(--dev-red-bg); border-color: var(--dev-red-line); }
+.dev-badge.expired, .dev-badge.degraded, .dev-badge.warn { color: var(--dev-amber-ink); background: var(--dev-amber-bg); border-color: var(--dev-amber-line); }
+.dev-badge.private { color: var(--dev-violet); background: var(--dev-violet-bg); border-color: var(--dev-violet-line); }
+.dev-badge.neutral, .dev-badge.unknown, .dev-badge.not_configured { color: var(--dev-muted); background: var(--dev-inset-soft); border-color: var(--dev-line-2); }
+.dev-badge.env-live { color: var(--dev-accent-ink); background: var(--dev-accent-soft); border-color: var(--dev-accent-line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dev-badge.env-test { color: var(--dev-blue); background: var(--dev-blue-bg); border-color: var(--dev-blue-line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dev-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; color: var(--dev-accent-ink); background: var(--dev-accent-tint); border: 1px solid var(--dev-accent-line); white-space: nowrap; }
+.dev-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.dev-btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 8px 14px; border-radius: 10px;
+border: 1px solid var(--dev-line-2); background: var(--dev-panel-2); color: var(--dev-text); font-size: 13px; font-weight: 700; white-space: nowrap;
+transition: border-color .15s, background .15s, transform .1s;
+}
+.dev-btn:hover { border-color: var(--dev-accent); }
+.dev-btn:active { transform: translateY(1px); }
+.dev-btn:disabled { opacity: .5; cursor: not-allowed; }
+.dev-btn.primary { color: var(--dev-on-accent); border-color: transparent; background: linear-gradient(135deg, var(--dev-accent), var(--dev-accent-2)); box-shadow: var(--dev-shadow-acc-btn); }
+.dev-btn.primary:hover { filter: brightness(1.06); }
+.dev-btn.danger { color: var(--dev-red-ink); border-color: var(--dev-red-line); background: var(--dev-red-bg); }
+.dev-btn.danger:hover { border-color: var(--dev-red); background: var(--dev-red-bg); filter: brightness(1.05); }
+.dev-btn.ghost { background: transparent; }
+.dev-btn.small { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+.dev-btn.block { width: 100%; }
+.dev-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dev-row.between { justify-content: space-between; }
+.dev-spacer { flex: 1; }
+.dev-note { border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; border: 1px solid var(--dev-line); background: var(--dev-inset-soft); color: var(--dev-muted); }
+.dev-note.warn { border-color: var(--dev-amber-line); background: var(--dev-amber-bg); color: var(--dev-amber-ink); }
+.dev-note.err { border-color: var(--dev-red-line); background: var(--dev-red-bg); color: var(--dev-red-ink); }
+.dev-note.ok { border-color: var(--dev-accent-line); background: var(--dev-accent-tint); color: var(--dev-accent-ink); }
+.dev-note b { color: inherit; }
+.dev-setup { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.dev-setup li { display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--dev-line); background: var(--dev-inset-faint); font-size: 12.5px; line-height: 1.45; color: var(--dev-text); min-width: 0; }
+.dev-setup li .fa-solid { margin-top: 2px; font-size: 12px; flex-shrink: 0; }
+.dev-setup li.ok .fa-solid { color: var(--dev-accent); }
+.dev-setup li.miss .fa-solid { color: var(--dev-amber); }
+.dev-setup li.miss { border-color: var(--dev-amber-line); }
+.dev-setup small { display: block; color: var(--dev-muted); font-size: 11.5px; margin-top: 2px; }
+.dev-input, .dev-select, .dev-textarea {
+width: 100%; min-height: 40px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--dev-line-2);
+background: var(--dev-inset); color: var(--dev-text); font-size: 14px; outline: none;
+}
+.dev-textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+.dev-input:focus, .dev-select:focus, .dev-textarea:focus { border-color: var(--dev-accent); box-shadow: 0 0 0 3px var(--dev-accent-soft); }
+.dev-input::placeholder, .dev-textarea::placeholder { color: var(--dev-dim); }
+.dev-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.dev-field > label, .dev-field-label { font-size: 12.5px; font-weight: 700; color: var(--dev-text); }
+.dev-field .dev-hint { font-size: 12px; color: var(--dev-muted); line-height: 1.45; }
+.dev-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dev-unlock { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.dev-unlock .dev-input { flex: 1; min-width: 200px; }
+.dev-seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.dev-seg-opt { flex: 1; min-width: 150px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--dev-line-2); background: var(--dev-inset); color: var(--dev-text); }
+.dev-seg-opt b { display: block; font-size: 13.5px; font-weight: 800; }
+.dev-seg-opt small { display: block; font-size: 11.5px; color: var(--dev-muted); line-height: 1.4; margin-top: 2px; }
+.dev-seg-opt.active { border-color: var(--dev-accent); background: var(--dev-accent-tint); box-shadow: 0 0 0 2px var(--dev-accent-soft) inset; }
+.dev-seg-opt:disabled { opacity: .45; cursor: not-allowed; }
+.dev-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; }
+.dev-check { display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--dev-line); background: var(--dev-inset); cursor: pointer; }
+.dev-check input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--dev-accent); flex-shrink: 0; }
+.dev-check b { display: block; font-size: 12.5px; font-weight: 800; color: var(--dev-text); }
+.dev-check small { display: block; font-size: 11.5px; color: var(--dev-muted); line-height: 1.4; margin-top: 1px; }
+.dev-check.on { border-color: var(--dev-accent-line); background: var(--dev-accent-tint); }
+.dev-check.locked { opacity: .6; }
+.dev-warns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dev-warns li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--dev-body); }
+.dev-warns li .fa-solid { margin-top: 3px; font-size: 11.5px; color: var(--dev-amber); flex-shrink: 0; }
+.dev-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--dev-line); border-radius: 13px; background: var(--dev-inset-faint); }
+.dev-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.dev-table th { text-align: left; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dev-dim); padding: 11px 12px; border-bottom: 1px solid var(--dev-line); white-space: nowrap; }
+.dev-table td { padding: 12px; border-bottom: 1px solid var(--dev-line-soft); vertical-align: top; font-size: 13px; }
+.dev-table tr:last-child td { border-bottom: none; }
+.dev-table tr.is-revoked td, .dev-table tr.is-expired td { opacity: .62; }
+.dev-key-name { font-weight: 800; color: var(--dev-text); }
+.dev-key-id { font-size: 11.5px; color: var(--dev-dim); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-top: 2px; }
+.dev-mask { font-size: 12.5px; color: var(--dev-accent-ink); white-space: nowrap; }
+.dev-limit { min-width: 120px; }
+.dev-meter { height: 6px; border-radius: 999px; background: var(--dev-line-soft); overflow: hidden; margin-top: 5px; min-width: 90px; }
+.dev-meter > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--dev-accent), var(--dev-accent-2)); }
+.dev-meter.warn > i { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+.dev-meter.full > i { background: linear-gradient(90deg, #f87171, #ef4444); }
+.dev-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.dev-empty { text-align: center; padding: 26px 14px; border: 1px dashed var(--dev-line-2); border-radius: 13px; color: var(--dev-muted); font-size: 13.5px; line-height: 1.6; }
+.dev-empty .fa-solid { display: block; font-size: 22px; color: var(--dev-accent); margin-bottom: 8px; }
+/* modal */
+.dev-modal { position: absolute; inset: 0; z-index: 6; display: none; align-items: flex-start; justify-content: center; padding: 28px 14px; overflow-y: auto; background: var(--dev-overlay); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.dev-modal.open { display: flex; }
+.dev-modal-card { width: 100%; max-width: 540px; background: linear-gradient(180deg, var(--dev-panel-hi), var(--dev-panel-lo)); border: 1px solid var(--dev-line-2); border-radius: 18px; padding: 20px; box-shadow: var(--dev-modal-shadow); }
+.dev-modal-card.wide { max-width: 640px; }
+.dev-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.dev-modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.dev-modal-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--dev-line-2); background: var(--dev-inset); color: var(--dev-muted); flex-shrink: 0; }
+.dev-modal-x:hover { color: var(--dev-text); border-color: var(--dev-accent); }
+.dev-modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.dev-key-reveal {
+display: block; width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px dashed var(--dev-accent-line); background: var(--dev-inset);
+font: 600 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-accent-ink); word-break: break-all; white-space: pre-wrap; margin: 10px 0;
+}
+.dev-preset-note { margin-top: 2px; }
+/* endpoints */
+.dev-ep { border: 1px solid var(--dev-line); border-radius: 15px; background: linear-gradient(180deg, var(--dev-panel-hi), var(--dev-panel-lo)); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dev-ep-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.dev-method { display: inline-flex; align-items: center; justify-content: center; min-width: 50px; padding: 4px 9px; border-radius: 8px; font: 800 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; }
+.dev-method.get { color: var(--dev-blue); background: var(--dev-blue-bg); border: 1px solid var(--dev-blue-line); }
+.dev-method.post { color: var(--dev-on-accent); background: linear-gradient(135deg, var(--dev-accent), var(--dev-accent-2)); border: 1px solid transparent; }
+.dev-path { font: 700 14px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-text); word-break: break-all; }
+.dev-ep p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--dev-muted); }
+.dev-ep-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dev-base { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--dev-accent-line); background: var(--dev-inset); }
+.dev-base code { font: 700 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-accent-ink); word-break: break-all; }
+.dev-health { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.dev-health-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--dev-line); background: var(--dev-inset-faint); font-size: 12.5px; min-width: 0; }
+.dev-health-row b { font-weight: 700; color: var(--dev-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dev-health-row small { display: block; color: var(--dev-muted); font-size: 11.5px; margin-top: 2px; }
+/* docs */
+.dev-docs-layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 22px; align-items: start; }
+.dev-toc { position: sticky; top: 0; align-self: start; max-height: calc(100vh - 130px); overflow-y: auto; padding: 12px 10px; border: 1px solid var(--dev-line); border-radius: 15px; background: var(--dev-toc-bg); display: flex; flex-direction: column; gap: 2px; }
+.dev-toc-title { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--dev-dim); padding: 4px 8px 6px; }
+.dev-toc-btn { display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; padding: 7px 9px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--dev-muted); line-height: 1.35; }
+.dev-toc-btn span { font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-dim); flex-shrink: 0; }
+.dev-toc-btn:hover { color: var(--dev-text); background: var(--dev-accent-tint); }
+.dev-toc-btn.active { color: var(--dev-accent-ink); background: var(--dev-accent-soft); }
+.dev-toc-btn.active span { color: var(--dev-accent); }
+.dev-docs-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.dev-doc-search { display: flex; align-items: center; gap: 9px; padding: 0 13px; height: 42px; border-radius: 12px; border: 1px solid var(--dev-line-2); background: var(--dev-inset); color: var(--dev-muted); }
+.dev-doc-search input { flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; color: var(--dev-text); font-size: 14px; }
+.dev-doc-search input::placeholder { color: var(--dev-dim); }
+.dev-doc-sec { border: 1px solid var(--dev-line); border-radius: 15px; background: linear-gradient(180deg, var(--dev-panel-hi), var(--dev-panel-lo)); overflow: hidden; scroll-margin-top: 12px; }
+.dev-doc-sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 15.5px; font-weight: 800; color: var(--dev-text); }
+.dev-doc-sec > summary::-webkit-details-marker { display: none; }
+.dev-doc-sec > summary .dev-doc-num { font: 800 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-on-accent); background: linear-gradient(135deg, var(--dev-accent), var(--dev-accent-2)); padding: 5px 7px; border-radius: 7px; flex-shrink: 0; }
+.dev-doc-sec > summary .dev-doc-chev { margin-left: auto; color: var(--dev-muted); font-size: 12px; transition: transform .15s; flex-shrink: 0; }
+.dev-doc-sec[open] > summary .dev-doc-chev { transform: rotate(90deg); }
+.dev-doc-sec > summary:hover { background: var(--dev-accent-tint); }
+.dev-doc-body { padding: 2px 16px 16px; border-top: 1px solid var(--dev-line-soft); display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.65; color: var(--dev-body); }
+.dev-doc-body > :first-child { margin-top: 12px; }
+.dev-doc-body h4 { margin: 8px 0 0; font-size: 13.5px; font-weight: 800; color: var(--dev-text); letter-spacing: .01em; }
+.dev-doc-body p { margin: 0; }
+.dev-doc-body ul, .dev-doc-body ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.dev-doc-body li::marker { color: var(--dev-accent); }
+.dev-doc-body strong { color: var(--dev-text); }
+.dev-doc-sec.dev-doc-hidden { display: none; }
+.dev-params { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.dev-params th { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--dev-line); color: var(--dev-dim); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.dev-params td { padding: 8px 9px; border-bottom: 1px solid var(--dev-line-soft); vertical-align: top; line-height: 1.5; }
+.dev-params tr:last-child td { border-bottom: none; }
+.dev-params td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--dev-accent-ink); white-space: nowrap; font-weight: 600; }
+.dev-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--dev-line); border-radius: 11px; background: var(--dev-inset-faint); }
+.dev-code { border: 1px solid var(--dev-line); border-radius: 12px; background: var(--dev-inset); overflow: hidden; min-width: 0; }
+.dev-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 10px; border-bottom: 1px solid var(--dev-line); background: var(--dev-code-bar); flex-wrap: wrap; }
+.dev-code-tabs { display: flex; gap: 3px; flex-wrap: wrap; }
+.dev-code-tab { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--dev-muted); border: 1px solid transparent; }
+.dev-code-tab:hover { color: var(--dev-text); }
+.dev-code-tab.active { color: var(--dev-accent-ink); background: var(--dev-accent-soft); border-color: var(--dev-accent-line); }
+.dev-code-copy { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--dev-line-2); background: var(--dev-panel-2); color: var(--dev-text); font-size: 12px; font-weight: 700; }
+.dev-code-copy:hover { border-color: var(--dev-accent); }
+.dev-code-pre { margin: 0; padding: 12px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; font: 500 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: var(--dev-code-text); tab-size: 2; }
+.dev-code-pre code { white-space: pre; display: block; }
+.dev-try { border: 1px solid var(--dev-accent-line); border-radius: 16px; padding: 16px; background: linear-gradient(135deg, var(--dev-glow-3), var(--dev-panel-lo) 58%); display: flex; flex-direction: column; gap: 10px; }
+.dev-try h3 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dev-try h3 .fa-solid { color: var(--dev-accent); font-size: 14px; }
+.dev-try-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+.dev-try-out { border-radius: 12px; border: 1px solid var(--dev-line); background: var(--dev-inset); padding: 11px 12px; font-size: 12.5px; line-height: 1.55; color: var(--dev-muted); min-height: 44px; word-break: break-word; }
+.dev-try-out b { color: var(--dev-text); }
+.dev-try-reply { white-space: pre-wrap; color: var(--dev-code-text); margin-top: 6px; max-height: 220px; overflow-y: auto; font-size: 13px; line-height: 1.55; }
+.dev-try-meter { margin-top: 8px; }
+.dev-try-meter .dev-meter { height: 8px; min-width: 140px; }
+.dev-try-status { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.dev-docs-empty { text-align: center; padding: 22px; border: 1px dashed var(--dev-line-2); border-radius: 14px; color: var(--dev-muted); font-size: 13.5px; }
+@media (max-width: 900px) {
+.dev-docs-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.dev-toc { position: static; max-height: none; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 8px; gap: 4px; -webkit-overflow-scrolling: touch; }
+.dev-toc-title { display: none; }
+.dev-toc-btn { width: auto; white-space: nowrap; padding: 7px 10px; flex-shrink: 0; }
+.dev-toc-btn span { display: none; }
+.dev-try-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+.dev-top { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; gap: 8px; }
+.dev-heading h2 { font-size: 17px; }
+.dev-head-sub { display: none; }
+.dev-tabs { width: 100%; }
+.dev-tab { flex: 1; padding: 9px 8px; }
+.dev-pane { padding: 14px 12px calc(50px + env(safe-area-inset-bottom)); }
+.dev-card { padding: 15px 14px 14px; border-radius: 14px; }
+.dev-grid-2 { grid-template-columns: minmax(0, 1fr); }
+.dev-hero h3 { font-size: 18px; }
+.dev-modal { padding: 14px 10px; }
+.dev-modal-card { padding: 16px 14px; }
+.dev-doc-sec > summary { padding: 12px 13px; font-size: 14.5px; }
+.dev-doc-body { padding: 2px 13px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.dev-btn, .dev-doc-sec > summary .dev-doc-chev { transition: none; }
+}
+
 /* ===== Code Library page (browse, preview, remix) ===== */
 #libraryPage {
 position: fixed; inset: 0; z-index: 96; background: var(--bg); color: var(--text);
@@ -1402,6 +1659,8 @@ body.light .nf-silver { filter:brightness(.42) saturate(.3); }
 </div>
 <button type="button" class="sidebar-lib-btn" id="sidebarLibBtn" aria-label="Open the Code Library"><span class="nf-ico nf-ico-sideflash" data-nf-ico="libflash" aria-hidden="true"></span><span><b>Code Library</b><small>Chat surfaces, web UI, Python and more</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
 <button type="button" class="sidebar-lib-btn sidebar-obs-btn" id="sidebarModelsBtn" aria-label="Open the Model Observatory"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span><b>Models</b><small>Live model health, speed and auto-switch</small></span></button>
+
+<button type="button" class="sidebar-lib-btn sidebar-dev-btn" id="sidebarDevBtn" aria-label="Open the Developer Platform"><i class="fa-solid fa-code" aria-hidden="true"></i><span><b>Developer</b><small>API keys, endpoints and docs</small></span></button>
 <div class="side-chat-tab" aria-hidden="true"><span class="nf-ico nf-ico-iri" data-nf-ico="iri"></span>Chats<small>Prisma AI</small></div>
 <div id="historyList" class="history-list" role="list"></div>
 </aside>
@@ -1557,6 +1816,26 @@ body.light .nf-silver { filter:brightness(.42) saturate(.3); }
 </div>
 </div>
 </div>
+</section>
+
+<section id="devPage" aria-label="Developer Platform" aria-hidden="true">
+<div class="dev-top">
+<div class="dev-top-left">
+<button type="button" class="dev-back" id="devBackBtn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Chat</button>
+<div class="dev-heading"><span class="dev-logo" aria-hidden="true">&lt;/&gt;</span><h2>Developer</h2><span class="dev-head-sub">Private API keys, endpoints and docs for the Prisma Worker</span></div>
+</div>
+<div class="dev-tabs" role="tablist" aria-label="Developer sections">
+<button type="button" class="dev-tab active" role="tab" id="devTabKeys" data-dev-tab="keys" aria-selected="true" aria-controls="devPaneKeys">API Keys</button>
+<button type="button" class="dev-tab" role="tab" id="devTabEndpoints" data-dev-tab="endpoints" aria-selected="false" aria-controls="devPaneEndpoints" tabindex="-1">Endpoints</button>
+<button type="button" class="dev-tab" role="tab" id="devTabDocs" data-dev-tab="docs" aria-selected="false" aria-controls="devPaneDocs" tabindex="-1">Docs</button>
+</div>
+</div>
+<div class="dev-body">
+<div class="dev-pane" id="devPaneKeys" role="tabpanel" aria-labelledby="devTabKeys"></div>
+<div class="dev-pane" id="devPaneEndpoints" role="tabpanel" aria-labelledby="devTabEndpoints" hidden></div>
+<div class="dev-pane" id="devPaneDocs" role="tabpanel" aria-labelledby="devTabDocs" hidden></div>
+</div>
+<div class="dev-modal" id="devModal" role="dialog" aria-modal="true" aria-labelledby="devModalTitle" aria-hidden="true"></div>
 </section>
 
 <div id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle" aria-hidden="true">
@@ -8333,6 +8612,1433 @@ $('libraryPage').setAttribute('aria-hidden', 'true');
 if ($('libraryBtn')) $('libraryBtn').classList.remove('active');
 }
 
+/* ===== Developer Platform: signed API keys, endpoints and docs =====
+   Keys are minted and verified by the Worker (worker.js, PRISMA_API_HMAC_SECRET).
+   This page never sees the signing secret. Open key desk: each browser owns the
+   keys it creates through a random owner token kept in localStorage (the Worker
+   stores only its hash). PRISMA_ADMIN_SECRET is optional and unlocks every key.
+   The full key is shown once, right after it is created or rotated. */
+var DEV_URL = String(WORKER_URL || '').replace(/\/+$/, '');
+var DEV_ADMIN_STORE = 'nf_dev_admin';
+var DEV_TAB_STORE = 'nf_dev_tab';
+var DEV_KEYS_CACHE = 'nf_dev_keys';
+var DEV_OWNER_STORE = 'nf_dev_owner';
+/* Owner token: a random string kept in this browser (localStorage). The Worker
+   stores only its hash next to each key, so this browser can list, rotate and
+   revoke the keys it created. No admin secret, no sign-in. */
+function devOwner() {
+  try {
+    var o = localStorage.getItem(DEV_OWNER_STORE) || '';
+    if (!/^[a-f0-9]{32,64}$/.test(o)) {
+      var b = new Uint8Array(24);
+      (window.crypto || window.msCrypto).getRandomValues(b);
+      o = '';
+      for (var i = 0; i < b.length; i++) o += ('0' + b[i].toString(16)).slice(-2);
+      localStorage.setItem(DEV_OWNER_STORE, o);
+    }
+    return o;
+  } catch (e) { return ''; }
+}
+var DEV_TABS = ['keys', 'endpoints', 'docs'];
+var DEV_SCOPE_INFO = [
+  { id: 'chat', hint: 'Everyday chat on the free chat chain (prisma/chat and most prisma/auto calls).' },
+  { id: 'code', hint: 'prisma/code, prisma/think, and task "code" or "think" (adds the single-file rule for code).' },
+  { id: 'vision', hint: 'Image inputs in chat: data: URLs only, up to 6 MB.' },
+  { id: 'web', hint: 'web: true replies in chat, plus /v1/search and /v1/read.' },
+  { id: 'images', hint: 'POST /v1/images/generations (text to image).' }
+];
+var DEV_ENV_INFO = {
+  live: { label: 'Live', prefix: 'pf_live_', maxDay: 60, maxRpm: 6, defaultDay: 20, defaultRpm: 3, blurb: 'For your own apps. Hard-capped at 60 a day and 6 a minute.' },
+  test: { label: 'Test', prefix: 'pf_test_', maxDay: 10, maxRpm: 3, defaultDay: 5, defaultRpm: 1, blurb: 'Sandbox key for wiring things up. Always capped at 10 a day and 3 a minute.' }
+};
+var DEV_PRESETS = [
+  { id: 'sandbox', label: 'Sandbox', day: 5, rpm: 1, noLive: false, hint: 'Tiny slice for trying things: 5 a day, 1 a minute.' },
+  { id: 'dev', label: 'Dev', day: 20, rpm: 3, hint: 'Default: 20 a day, 3 a minute.' },
+  { id: 'builder', label: 'Builder', day: 40, rpm: 5, hint: 'A busy side project: 40 a day, 5 a minute.' },
+  { id: 'heavy', label: 'Maximum', day: 60, rpm: 6, hint: 'The hard ceiling in the public beta: 60 a day, 6 a minute.' },
+  { id: 'custom', label: 'Custom', day: 0, rpm: 0, hint: 'Pick your own numbers, still capped at 60 a day and 6 a minute.' }
+];
+var DEV_EXPIRY_OPTS = [
+  { days: 7, label: '7 days' }, { days: 30, label: '30 days' }
+];
+var devState = {
+  tab: 'keys', admin: '', unlocked: false, status: null, statusErr: '', statusBusy: false,
+  keys: [], keysAt: 0, keysFromCache: false, keysErr: '', keysBusy: false,
+  create: null, confirmCb: null,
+  docsBuilt: false, docsQuery: '', docsActive: '',
+  tryKey: '', tryMsg: 'Say hello in one short sentence.', tryBusy: false, tryOut: null, tryKeyBusy: false, tryInfo: null, tryKeyErr: '',
+  health: null, healthAt: 0, healthBusy: false, healthErr: ''
+};
+safe(function () { devState.admin = sessionStorage.getItem(DEV_ADMIN_STORE) || ''; }, null);
+safe(function () {
+  var c = JSON.parse(lsGet(DEV_KEYS_CACHE, 'null') || 'null');
+  if (c && Array.isArray(c.keys)) { devState.keys = c.keys; devState.keysAt = c.at || 0; devState.keysFromCache = true; }
+}, null);
+
+/* ---------- small helpers ---------- */
+
+function devSsSet(k, v) { safe(function () { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); }, null); }
+function devFmtDate(sec) { return new Date(Number(sec) * 1000).toISOString().slice(0, 10); }
+function devFmtWhen(ms) {
+  if (!ms) return '';
+  var diff = Date.now() - Number(ms);
+  if (diff < 60000) return 'just now';
+  if (diff < 3600000) return Math.floor(diff / 60000) + ' min ago';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' h ago';
+  if (diff < 7 * 86400000) return Math.floor(diff / 86400000) + ' d ago';
+  return new Date(Number(ms)).toISOString().slice(0, 10);
+}
+function devExpiryInfo(exp) {
+  if (!exp) return { text: 'Never', soon: false };
+  var left = Number(exp) * 1000 - Date.now();
+  if (left <= 0) return { text: 'Expired ' + devFmtDate(exp), soon: false };
+  var daysLeft = Math.ceil(left / 86400000);
+  if (daysLeft <= 1) return { text: 'Expires in under a day', soon: true };
+  return { text: 'In ' + daysLeft + ' days (' + devFmtDate(exp) + ')', soon: daysLeft <= 3 };
+}
+function devMaskKey(env, id) { return (env === 'test' ? 'pf_test_' : 'pf_live_') + '\u2022\u2022\u2022\u2022' + String(id || '').slice(-4); }
+function devCopyText(text, okMsg) {
+  function fallback() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e3) { ok = false; }
+      ta.remove();
+      showToast(ok ? okMsg : 'Could not copy: select the text and copy it by hand');
+    } catch (e) { showToast('Could not copy: select the text and copy it by hand'); }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+    else fallback();
+  } catch (e) { fallback(); }
+}
+function devFetchJson(path, opts) {
+  opts = opts || {};
+  var headers = {};
+  if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+  if (opts.admin) headers['X-Prisma-Admin'] = opts.admin;
+  if (opts.owner) headers['X-Prisma-Owner'] = opts.owner;
+  if (opts.key) headers['Authorization'] = 'Bearer ' + opts.key;
+  var ctrl = null, timer = 0;
+  try { ctrl = new AbortController(); timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, opts.timeout || 45000); } catch (e) {}
+  var init = { method: opts.method || (opts.body !== undefined ? 'POST' : 'GET'), headers: headers, cache: 'no-store' };
+  if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+  if (ctrl) init.signal = ctrl.signal;
+  return fetch(DEV_URL + path, init).then(function (res) {
+    return res.text().then(function (text) {
+      var data = null; try { data = JSON.parse(text); } catch (e) { data = null; }
+      return { ok: res.ok, status: res.status, data: data, text: text };
+    });
+  }, function (err) {
+    return { ok: false, status: 0, data: null, error: 'Network error: could not reach the Worker (' + String((err && err.message) || err).slice(0, 100) + ').' };
+  }).then(function (r) { if (timer) clearTimeout(timer); return r; });
+}
+function devErrMsg(r) {
+  if (!r) return 'Something went wrong.';
+  if (r.error) return r.error;
+  var d = r.data;
+  if (d && d.error && typeof d.error === 'object') return String(d.error.message || d.error.code || 'Request failed.');
+  if (d && typeof d.error === 'string') return d.error;
+  if (r.status === 0) return 'Network error: could not reach the Worker.';
+  return 'Request failed (HTTP ' + r.status + ').';
+}
+function devAdminCall(action, body) {
+  return devFetchJson('/api/dev/keys/' + action, { method: 'POST', body: body || {}, admin: devState.admin, owner: devOwner(), timeout: 30000 });
+}
+function devCacheKeys() {
+  try { lsSet(DEV_KEYS_CACHE, JSON.stringify({ at: devState.keysAt || Date.now(), keys: (devState.keys || []).slice(0, 60) })); } catch (e) {}
+}
+
+/* ---------- open / close / tabs ---------- */
+
+function devSetTab(tab, keepScroll) {
+  if (DEV_TABS.indexOf(tab) === -1) tab = 'keys';
+  devState.tab = tab;
+  lsSet(DEV_TAB_STORE, tab);
+  safe(function () {
+    var btns = $('devPage').querySelectorAll('[data-dev-tab]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-dev-tab') === tab;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      btns[i].setAttribute('tabindex', on ? '0' : '-1');
+    }
+  }, null);
+  var panes = { keys: $('devPaneKeys'), endpoints: $('devPaneEndpoints'), docs: $('devPaneDocs') };
+  for (var k in panes) if (panes[k]) panes[k].hidden = k !== tab;
+  if (tab === 'keys') devRenderKeysPane();
+  else if (tab === 'endpoints') devRenderEndpoints();
+  else { devBuildDocs(); safe(function () { if (!keepScroll) $('devPaneDocs').scrollTop = 0; }, null); }
+}
+function openDev(tab) {
+  var page = $('devPage');
+  if (!page) return;
+  safe(function () { if ($('app').classList.contains('studio-open')) closeStudio(); }, null);
+  safe(function () { $('sidebar').classList.remove('open'); }, null);
+  safe(function () { if ($('libraryPage') && $('libraryPage').classList.contains('open')) closeLibrary(); }, null);
+  safe(function () { if ($('modelsPage') && $('modelsPage').classList.contains('open')) closeObservatory(); }, null);
+  var want = tab || lsGet(DEV_TAB_STORE, 'keys') || 'keys';
+  if (DEV_TABS.indexOf(want) === -1) want = 'keys';
+  page.classList.add('open');
+  page.setAttribute('aria-hidden', 'false');
+  devSetTab(want, false);
+  if (!devState.status && !devState.statusBusy) devLoadStatus();
+  else if (devState.status && devState.status.ready && !devState.unlocked) devUnlock(true);
+  if (devState.tab === 'keys' && devState.status && devState.status.ready && !devState.unlocked) devUnlock(true);
+}
+function closeDev() {
+  var page = $('devPage');
+  if (!page) return;
+  devModalClose();
+  page.classList.remove('open');
+  page.setAttribute('aria-hidden', 'true');
+  safe(function () { if ($('sidebarDevBtn')) $('sidebarDevBtn').focus({ preventScroll: true }); }, null);
+}
+
+/* ---------- setup status + unlocking ---------- */
+
+function devLoadStatus() {
+  if (devState.statusBusy) return Promise.resolve();
+  devState.statusBusy = true;
+  return devFetchJson('/api/dev/status', { timeout: 20000 }).then(function (r) {
+    devState.statusBusy = false;
+    if (r.ok && r.data && r.data.ok) { devState.status = r.data; devState.statusErr = ''; }
+    else { devState.statusErr = devErrMsg(r); }
+    if (devState.tab === 'keys') devRenderKeysPane();
+    else if (devState.tab === 'endpoints') devRenderEndpoints();
+    var st = devState.status;
+    if (st && st.ready && !devState.unlocked) return devUnlock(true);
+    if (st && !st.ready) { devState.unlocked = false; }
+    return null;
+  });
+}
+function devUnlock(silent) {
+  var input = $('devAdminInput');
+  /* No admin secret needed: this browser manages its own keys with its owner token. */
+  var secret = String((input && input.value) || devState.admin || '').trim();
+  if (secret) { devState.admin = secret; devSsSet(DEV_ADMIN_STORE, secret); }
+  devState.keysErr = '';
+  devState.keysBusy = true;
+  if (devState.tab === 'keys') devRenderKeysPane();
+  return devAdminCall('list', {}).then(function (r) {
+    devState.keysBusy = false;
+    if (r.ok && r.data && r.data.ok) {
+      devState.unlocked = true;
+      devState.keys = r.data.keys || [];
+      devState.keysAt = r.data.now || Date.now();
+      devState.keysFromCache = false;
+      devState.keysErr = '';
+      devCacheKeys();
+      if (!silent) showToast('Keys loaded');
+    } else if (r.status === 401) {
+      devState.unlocked = false;
+      devState.keysErr = 'This browser has no keys on this Worker yet. If browser storage is blocked, allow site data for this page, then tap Refresh.';
+    } else {
+      devState.unlocked = false;
+      devState.keysErr = devErrMsg(r);
+    }
+    if (devState.tab === 'keys') devRenderKeysPane();
+  });
+}
+function devRefreshKeys() {
+  if (devState.keysBusy) return Promise.resolve();
+  devState.keysBusy = true;
+  devState.keysErr = '';
+  if (devState.tab === 'keys') devRenderKeysPane();
+  return devAdminCall('list', {}).then(function (r) {
+    devState.keysBusy = false;
+    if (r.ok && r.data && r.data.ok) {
+      devState.unlocked = true;
+      devState.keys = r.data.keys || [];
+      devState.keysAt = r.data.now || Date.now();
+      devState.keysFromCache = false;
+      devCacheKeys();
+    } else if (r.status === 401) {
+      devState.unlocked = false;
+      devState.keysErr = 'This browser has no keys on this Worker yet. If browser storage is blocked, allow site data for this page, then tap Refresh.';
+    } else if (r.status !== 0) {
+      devState.keysErr = devErrMsg(r);
+    }
+    if (devState.tab === 'keys') devRenderKeysPane();
+  });
+}
+function devLock() {
+  devState.unlocked = false;
+  devState.admin = '';
+  devSsSet(DEV_ADMIN_STORE, '');
+  devState.keysErr = '';
+  devSetTab('keys');
+  showToast('Locked. Tap Load my keys to unlock again');
+}
+
+/* ---------- keys pane ---------- */
+
+function devSetupList(status) {
+  var c = (status && status.configured) || {};
+  var items = [
+    { ok: !!c.kv, label: 'KV binding <b>MODEL_STATS</b>', small: 'Stores key records, the revoke list and daily counters.' },
+    { ok: !!c.hmac, label: 'Signing secret', small: 'Created automatically on the Worker and kept in KV. If PRISMA_API_HMAC_SECRET is set, that secret is used instead.' },
+    { ok: true, label: 'Open key desk', small: 'Anyone can create a key here. Limits are tight and each browser holds at most 5 active keys.' }
+  ];
+  var html = '<ul class="dev-setup">';
+  for (var i = 0; i < items.length; i++) {
+    html += '<li class="' + (items[i].ok ? 'ok' : 'miss') + '"><i class="fa-solid ' + (items[i].ok ? 'fa-circle-check' : 'fa-circle-exclamation') + '" aria-hidden="true"></i><span>' + items[i].label + '<small>' + items[i].small + '</small></span></li>';
+  }
+  return html + '</ul>';
+}
+
+function devKeyRowHtml(k) {
+  var env = k.env === 'test' ? 'test' : 'live';
+  var exp = devExpiryInfo(k.exp);
+  var used = Number(k.usedToday) || 0, limit = Math.max(1, Number(k.day) || 1);
+  var pct = Math.max(0, Math.min(100, Math.round((used / limit) * 100)));
+  var meterCls = pct >= 100 ? ' full' : pct >= 80 ? ' warn' : '';
+  var st = k.revoked ? 'revoked' : (k.expired || (k.exp && Number(k.exp) * 1000 <= Date.now())) ? 'expired' : 'active';
+  var statusLabel = st === 'active' ? 'Active' : st === 'revoked' ? 'Revoked' : 'Expired';
+  var scopes = (k.scopes || []).map(function (s) { return '<span class="dev-chip">' + esc(s) + '</span>'; }).join('') || '<span class="dev-muted">none</span>';
+  var actions = '';
+  if (st === 'active' && devState.unlocked) {
+    actions = '<div class="dev-actions">'
+      + '<button type="button" class="dev-btn small" data-dev-rotate="' + esc(k.id) + '" title="Issue a new key with the same settings and revoke this one"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Rotate</button>'
+      + '<button type="button" class="dev-btn small danger" data-dev-revoke="' + esc(k.id) + '" title="Stop this key from working"><i class="fa-solid fa-ban" aria-hidden="true"></i> Revoke</button>'
+      + '</div>';
+  } else {
+    actions = '<span class="dev-muted dev-small">' + (devState.unlocked ? 'No actions' : 'Unlock to manage') + '</span>';
+  }
+  return '<tr class="is-' + st + '" data-dev-key-row="' + esc(k.id) + '">'
+    + '<td><div class="dev-key-name">' + esc(k.name || 'Key') + (k.private ? ' <span class="dev-badge private" title="Private mode">private</span>' : '') + '</div><div class="dev-key-id">' + esc(k.id) + '</div><div style="margin-top:5px"><span class="dev-badge env-' + env + '">' + (env === 'test' ? 'pf_test_' : 'pf_live_') + '</span></div></td>'
+    + '<td><span class="dev-mask" title="The full key is only shown once, when it is created">' + esc(devMaskKey(env, k.id)) + '</span></td>'
+    + '<td><div class="dev-chips">' + scopes + '</div></td>'
+    + '<td><div>' + esc(exp.text) + '</div><div class="dev-muted dev-small">' + (k.iat ? 'Created ' + devFmtDate(k.iat) : '') + '</div></td>'
+    + '<td><div class="dev-limit"><b>' + used + ' / ' + limit + '</b> today<div class="dev-muted dev-small">' + (Number(k.rpm) || 1) + ' per minute</div><div class="dev-meter' + meterCls + '" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div></td>'
+    + '<td><span class="dev-badge ' + st + '">' + statusLabel + '</span>' + (st === 'revoked' && k.revokedAt ? '<div class="dev-muted dev-small" style="margin-top:4px">' + esc(devFmtWhen(Date.parse(k.revokedAt))) + '</div>' : '') + '</td>'
+    + '<td>' + actions + '</td>'
+    + '</tr>';
+}
+
+function devRenderKeysPane() {
+  var pane = $('devPaneKeys');
+  if (!pane) return;
+  var st = devState.status;
+  var ready = !!(st && st.ready);
+  var html = '<div class="dev-wrap">';
+  /* hero */
+  html += '<div class="dev-card dev-hero"><div class="dev-hero-main">'
+    + '<span class="dev-kicker"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Open developer access</span>'
+    + '<h3>API keys for the Prisma Worker</h3>'
+    + '<p class="dev-lead">Create a signed key, call the OpenAI-style endpoints with it, and revoke it any time. Keys are minted and checked only on your Cloudflare Worker, so they work from any app you write and cost nothing extra: every model behind them is a free-tier model.</p>'
+    + '<div class="dev-row"><span class="dev-badge ' + (ready ? 'ok' : 'warn') + '">' + (ready ? 'Worker ready' : (st ? 'Setup needed on the Worker' : 'Checking the Worker...')) + '</span>'
+    + '<span class="dev-muted dev-small">Keys count against a daily limit you choose. Nothing is billed, ever.</span></div>'
+    + '</div>'
+    + '<div class="dev-note warn" style="max-width:330px"><b>Keys are bearer tokens.</b> Anyone who has one can spend its daily quota. Never put a key in public frontend code (a website or app other people can open) without a proxy of your own. A shared key can drain the free fallback chain for everyone.</div>'
+    + '</div>';
+  /* setup */
+  if (st) {
+    html += '<div class="dev-card"><h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Worker setup</h3>'
+      + (ready ? '<p>Everything the Developer Platform needs is in place on this Worker.</p>' : '<p>Add the KV binding <b>MODEL_STATS</b> in Cloudflare: <b>Workers &amp; Pages</b>, your Worker, <b>Settings</b>, <b>Bindings</b>, then <b>Deploy</b> again and refresh here.</p>')
+      + devSetupList(st)
+      + (st.missing ? '<div class="dev-note err" style="margin-top:10px">' + esc(st.missing) + '</div>' : '')
+      + '<div class="dev-row" style="margin-top:10px"><button type="button" class="dev-btn small" data-dev-retry-status><i class="fa-solid fa-rotate" aria-hidden="true"></i> Check again</button><span class="dev-muted dev-small">Test keys max ' + esc(String((st.envs && st.envs.test && st.envs.test.max_day) || 10)) + '/day, live keys up to ' + esc(String((st.envs && st.envs.live && st.envs.live.max_day) || 60)) + '/day. Up to 5 active keys per browser. Keys expire after 7 or 30 days.</span></div>'
+      + '</div>';
+  } else {
+    html += '<div class="dev-card"><h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Worker setup</h3>'
+      + (devState.statusErr ? '<div class="dev-note err">' + esc(devState.statusErr) + '</div>' : '<p class="dev-muted">Checking the Worker setup…</p>')
+      + '<div class="dev-row" style="margin-top:10px"><button type="button" class="dev-btn small" data-dev-retry-status><i class="fa-solid fa-rotate" aria-hidden="true"></i> Check again</button></div></div>';
+  }
+  /* manage */
+  if (ready) {
+    if (!devState.unlocked) {
+      html += '<div class="dev-card"><h3><i class="fa-solid fa-key" aria-hidden="true"></i> Opening your key desk</h3>'
+        + '<p>This browser gets its own private owner token automatically, so keys you create here show up here without any sign-in or admin secret.</p>'
+        + '<div class="dev-row"><button type="button" class="dev-btn primary" data-dev-unlock><i class="fa-solid fa-rotate" aria-hidden="true"></i> Load my keys</button></div>'
+        + (devState.keysErr ? '<div class="dev-note err" style="margin-top:10px">' + esc(devState.keysErr) + '</div>' : '')
+        + '<p class="dev-muted dev-small" style="margin-top:10px">The owner token lives in this browser only. If you clear site data or switch devices, old keys can no longer be listed here: create a new one. A key is visible only once, right after you create or rotate it.</p>'
+        + '</div>';
+    } else {
+      html += '<div class="dev-card"><div class="dev-row between"><div><h3 style="margin-bottom:2px"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Your key desk</h3><span class="dev-muted dev-small">Keys created in this browser. ' + (devState.keysAt ? 'List updated ' + esc(devFmtWhen(devState.keysAt)) + '.' : '') + '</span></div>'
+        + '<div class="dev-row"><button type="button" class="dev-btn" data-dev-refresh-keys' + (devState.keysBusy ? ' disabled' : '') + '><i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh</button><button type="button" class="dev-btn primary" data-dev-new-key><i class="fa-solid fa-plus" aria-hidden="true"></i> Create key</button></div></div></div>';
+    }
+  }
+  /* table */
+  html += '<div class="dev-card"><h3><i class="fa-solid fa-table-list" aria-hidden="true"></i> Your keys ' + (devState.keys.length ? '<span class="dev-badge neutral">' + devState.keys.length + '</span>' : '') + '</h3>';
+  if (devState.keysErr && devState.keys.length) html += '<div class="dev-note err" style="margin-bottom:10px">' + esc(devState.keysErr) + '</div>';
+  if (!devState.keys.length) {
+    html += '<div class="dev-empty"><i class="fa-solid fa-key" aria-hidden="true"></i>' + (ready && devState.unlocked ? 'No keys yet. Tap <b>Create key</b> to make your first one: pick a name, live or test, scopes, an expiry and a daily limit.' : (ready ? 'Tap Load my keys to see the keys created in this browser.' : 'Keys will appear here once the Worker setup above is complete.')) + '</div>';
+  } else {
+    if (!devState.unlocked) html += '<div class="dev-note" style="margin-bottom:10px">Showing keys saved on this device. Tap Load my keys to refresh usage, rotate or revoke.</div>';
+    else if (devState.keysFromCache) html += '<div class="dev-note" style="margin-bottom:10px">Showing keys saved on this device while the live list loads.</div>';
+    html += '<div class="dev-table-wrap"><table class="dev-table"><thead><tr><th>Name</th><th>Key</th><th>Scopes</th><th>Expiry</th><th>Used today</th><th>Status</th><th>Actions</th></tr></thead><tbody>'
+      + devState.keys.map(devKeyRowHtml).join('')
+      + '</tbody></table></div>'
+      + '<p class="dev-muted dev-small" style="margin-top:10px">The full key is only shown once, when it is created or rotated. If you lose it, rotate the key: the old one stops working at once and you get a fresh one with the same settings.</p>';
+  }
+  html += '</div>';
+  /* how it works */
+  html += '<div class="dev-card"><h3><i class="fa-solid fa-circle-info" aria-hidden="true"></i> How a key works</h3><ul class="dev-warns">'
+    + '<li><i class="fa-solid fa-check" style="color:var(--dev-accent)" aria-hidden="true"></i><span><b>Signed, not stored raw.</b> Each key carries a small payload (id, name, scopes, expiry, daily limit) and an HMAC-SHA256 signature made with PRISMA_API_HMAC_SECRET. The Worker checks that signature on every request, then looks up the key id in KV for revocation and today\'s counter.</span></li>'
+    + '<li><i class="fa-solid fa-check" style="color:var(--dev-accent)" aria-hidden="true"></i><span><b>Live and Test.</b> Live keys start with <span class="dev-inline-code">pf_live_</span> and can go up to ' + esc(String((st && st.envs && st.envs.live && st.envs.live.max_day) || 60)) + ' requests a day. Test keys start with <span class="dev-inline-code">pf_test_</span> and are always capped at ' + esc(String((st && st.envs && st.envs.test && st.envs.test.max_day) || 10)) + ' a day and ' + esc(String((st && st.envs && st.envs.test && st.envs.test.max_rpm) || 5)) + ' a minute. Both reach the same free models.</span></li>'
+    + '<li><i class="fa-solid fa-check" style="color:var(--dev-accent)" aria-hidden="true"></i><span><b>Private mode.</b> The API never stores conversation content for any key. Private keys are only counted in their own daily counter, and the list in the Endpoints and health views is limited to provider names.</span></li>'
+    + '<li><i class="fa-solid fa-check" style="color:var(--dev-accent)" aria-hidden="true"></i><span><b>Revoke and Rotate take effect immediately.</b> Both write the key id to a revoke list in KV that is checked before every API call.</span></li>'
+    + '</ul></div>';
+  html += '</div>';
+  pane.innerHTML = html;
+}
+
+/* ---------- modal: create key ---------- */
+
+function devModalOpen(html) {
+  var m = $('devModal');
+  if (!m) return;
+  m.innerHTML = html;
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  safe(function () {
+    var f = m.querySelector('input:not([type=hidden]):not([disabled]), select, button.primary, button');
+    if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 30);
+  }, null);
+}
+function devModalClose() {
+  var m = $('devModal');
+  if (!m) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+  m.innerHTML = '';
+  devState.create = null;
+  devState.confirmCb = null;
+}
+
+function devNewCreateState() {
+  return { name: '', env: 'live', scopes: ['chat', 'code'], days: 7, preset: 'dev', day: 20, rpm: 3, route: 2, priv: false, busy: false, error: '' };
+}
+function devCreateState() {
+  if (!devState.create) devState.create = devNewCreateState();
+  return devState.create;
+}
+function devOpenCreate() {
+  devState.create = devNewCreateState();
+  devRenderCreateModal();
+}
+function devCreateLimits(c) {
+  if (c.env === 'test') return { day: 10, rpm: 3 };
+  if (c.preset === 'custom') {
+    var day = Math.floor(Number(c.day)), rpm = Math.floor(Number(c.rpm));
+    return { day: isFinite(day) ? Math.min(60, Math.max(1, day)) : 20, rpm: isFinite(rpm) ? Math.min(6, Math.max(1, rpm)) : 3 };
+  }
+  var p = DEV_PRESETS.filter(function (x) { return x.id === c.preset && !x.noLive; })[0] || DEV_PRESETS[1];
+  return { day: p.day, rpm: p.rpm };
+}
+function devRenderCreateModal() {
+  var c = devCreateState();
+  var env = DEV_ENV_INFO[c.env] || DEV_ENV_INFO.live;
+  var lim = devCreateLimits(c);
+  var html = '<div class="dev-modal-card wide">'
+    + '<div class="dev-modal-head"><h3 id="devModalTitle">Create API key</h3><button type="button" class="dev-modal-x" data-dev-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>'
+    + '<p class="dev-muted">The key is shown once after you create it. Pick only the scopes the app needs and the smallest limit that fits.</p>'
+    + '<div class="dev-field" style="margin-top:12px"><label for="devKeyName">Name</label><input class="dev-input" id="devKeyName" type="text" maxlength="48" autocomplete="off" spellcheck="false" placeholder="e.g. Portfolio site backend" value="' + esc(c.name) + '"><span class="dev-hint">Only for you: it appears in this list and in /v1/key.</span></div>'
+    + '<div class="dev-field"><span class="dev-field-label">Environment</span><div class="dev-seg">'
+    + '<button type="button" class="dev-seg-opt' + (c.env === 'live' ? ' active' : '') + '" data-dev-env="live" aria-pressed="' + (c.env === 'live') + '"><b>' + esc(DEV_ENV_INFO.live.prefix) + ' Live</b><small>Apps you run yourself. Up to 5000 requests a day, 60 a minute.</small></button>'
+    + '<button type="button" class="dev-seg-opt' + (c.env === 'test' ? ' active' : '') + '" data-dev-env="test" aria-pressed="' + (c.env === 'test') + '"><b>' + esc(DEV_ENV_INFO.test.prefix) + ' Test</b><small>Sandbox: always 20 requests a day, at most 5 a minute. Same models.</small></button>'
+    + '</div></div>'
+    + '<div class="dev-field"><span class="dev-field-label">Scopes</span><div class="dev-checks">'
+    + DEV_SCOPE_INFO.map(function (s) {
+        var on = c.scopes.indexOf(s.id) !== -1;
+        return '<label class="dev-check' + (on ? ' on' : '') + '"><input type="checkbox" data-dev-scope="' + s.id + '"' + (on ? ' checked' : '') + '><span><b>' + esc(s.id) + '</b><small>' + esc(s.hint) + '</small></span></label>';
+      }).join('')
+    + '</div></div>'
+    + '<div class="dev-grid-2">'
+    + '<div class="dev-field"><label for="devKeyExpiry">Expiry</label><select class="dev-select" id="devKeyExpiry">'
+    + DEV_EXPIRY_OPTS.map(function (o) { return '<option value="' + o.days + '"' + (c.days === o.days ? ' selected' : '') + '>' + esc(o.label) + '</option>'; }).join('')
+    + '</select><span class="dev-hint">' + 'The key stops working on ' + esc(devFmtDate(Math.floor(Date.now() / 1000) + c.days * 86400)) + '. Every key in the public beta expires.' + '</span></div>';
+  if (c.env === 'test') {
+    html += '<div class="dev-field"><span class="dev-field-label">Rate limit</span><div class="dev-note">Test keys are always <b>10 requests a day</b> and <b>3 a minute</b>. That cap cannot be raised: a Live key goes up to 60 a day and 6 a minute.</div></div>';
+  } else {
+    html += '<div class="dev-field"><label for="devKeyPreset">Rate limit</label><select class="dev-select" id="devKeyPreset">'
+      + DEV_PRESETS.filter(function (p) { return !p.noLive; }).map(function (p) { return '<option value="' + p.id + '"' + (c.preset === p.id ? ' selected' : '') + '>' + esc(p.label + (p.id === 'custom' ? '' : ': ' + p.day + '/day, ' + p.rpm + '/min')) + '</option>'; }).join('')
+      + '</select><span class="dev-hint">' + esc((DEV_PRESETS.filter(function (p) { return p.id === c.preset; })[0] || {}).hint || '') + ' There is no unlimited option: free models are shared.</span></div>';
+  }
+  html += '</div>';
+  if (c.env === 'live' && c.preset === 'custom') {
+    html += '<div class="dev-grid-2" style="margin-bottom:12px"><div class="dev-field" style="margin-bottom:0"><label for="devKeyDay">Requests per day (1 to 60)</label><input class="dev-input" id="devKeyDay" type="number" inputmode="numeric" min="1" max="60" step="1" value="' + esc(String(c.day)) + '"></div>'
+      + '<div class="dev-field" style="margin-bottom:0"><label for="devKeyRpm">Requests per minute (1 to 6)</label><input class="dev-input" id="devKeyRpm" type="number" inputmode="numeric" min="1" max="6" step="1" value="' + esc(String(c.rpm)) + '"></div></div>';
+  }
+  html += '<div class="dev-field"><span class="dev-field-label">Model routing</span><div class="dev-seg">'
+    + '<button type="button" class="dev-seg-opt' + (c.route === 1 ? ' active' : '') + '" data-dev-route="1" aria-pressed="' + (c.route === 1) + '"><b>1 model</b><small>Lowest token use today</small></button>'
+    + '<button type="button" class="dev-seg-opt' + (c.route === 2 ? ' active' : '') + '" data-dev-route="2" aria-pressed="' + (c.route === 2) + '"><b>2 models</b><small>Two lowest token use today</small></button>'
+    + '</div><span class="dev-hint">This key is pinned to the one or two free providers that have used the fewest tokens today. Rotate it later to re-pin it to the lowest ones at that moment.</span></div>';
+  html += '<label class="dev-check' + (c.priv ? ' on' : '') + '" style="margin-bottom:12px"><input type="checkbox" id="devKeyPrivate"' + (c.priv ? ' checked' : '') + '><span><b>Private mode</b><small>The API never logs conversation content for any key. With private mode on, this key is left out of shared usage views and is only counted in its own daily counter.</small></span></label>'
+    + '<ul class="dev-warns">'
+    + '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Never use a key in a public frontend without your own proxy: anyone could read it and spend its quota.</span></li>'
+    + '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>A key that is passed around can drain the free fallback chain for every Prisma user.</span></li>'
+    + '<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>This key will allow ' + lim.day + ' requests a day and ' + lim.rpm + ' a minute. That is the hard cap for this key.</span></li>'
+    + '</ul>'
+    + (c.error ? '<div class="dev-note err" style="margin-top:12px">' + esc(c.error) + '</div>' : '')
+    + '<div class="dev-modal-actions"><button type="button" class="dev-btn ghost" data-dev-close>Cancel</button><button type="button" class="dev-btn primary" data-dev-create' + (c.busy ? ' disabled' : '') + '><i class="fa-solid fa-' + (c.busy ? 'spinner fa-spin' : 'key') + '" aria-hidden="true"></i> ' + (c.busy ? 'Creating...' : 'Create key') + '</button></div>'
+    + '</div>';
+  devModalOpen(html);
+}
+function devSubmitCreate() {
+  var c = devCreateState();
+  if (c.busy) return;
+  var name = String(c.name || '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'My key';
+  if (!c.scopes.length) { c.error = 'Pick at least one scope: chat, code, vision, web or images.'; devRenderCreateModal(); return; }
+  var lim = devCreateLimits(c);
+  if (c.env === 'live' && c.preset === 'custom') {
+    var d = Number(c.day), r = Number(c.rpm);
+    if (!isFinite(d) || d < 1 || !isFinite(r) || r < 1) { c.error = 'Daily requests and requests per minute must be whole numbers of at least 1.'; devRenderCreateModal(); return; }
+  }
+  c.busy = true; c.error = '';
+  devRenderCreateModal();
+  devAdminCall('create', { name: name, env: c.env, scopes: c.scopes.slice(), days: c.days, day: lim.day, rpm: lim.rpm, route: c.route === 1 ? 1 : 2, private: !!c.priv }).then(function (res) {
+    c.busy = false;
+    if (!res.ok || !res.data || !res.data.key) {
+      if (res.status === 401) { devModalClose(); devState.unlocked = false; devState.keysErr = devErrMsg(res); devRenderKeysPane(); return; }
+      c.error = devErrMsg(res);
+      devRenderCreateModal();
+      return;
+    }
+    var rec = res.data.record;
+    devState.keys = [rec].concat((devState.keys || []).filter(function (k) { return k.id !== rec.id; }));
+    devState.keysAt = Date.now();
+    devCacheKeys();
+    devRenderKeysPane();
+    devShowGenerated(res.data.key, rec, { title: 'Key created', note: 'Copy this key now. For your safety it will not be shown again.' });
+  });
+}
+
+/* ---------- modal: generated key (shown once) ---------- */
+
+function devShowGenerated(key, rec, opts) {
+  opts = opts || {};
+  var env = rec.env === 'test' ? 'test' : 'live';
+  var exp = devExpiryInfo(rec.exp);
+  var html = '<div class="dev-modal-card">'
+    + '<div class="dev-modal-head"><h3 id="devModalTitle">' + esc(opts.title || 'Key created') + '</h3><button type="button" class="dev-modal-x" data-dev-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>'
+    + '<p class="dev-muted">' + esc(opts.note || 'Copy this key now. It will not be shown again.') + '</p>'
+    + '<div class="dev-row" style="margin-top:10px"><span class="dev-badge env-' + env + '">' + (env === 'test' ? 'pf_test_' : 'pf_live_') + '</span><b>' + esc(rec.name || 'Key') + '</b></div>'
+    + '<code class="dev-key-reveal" id="devNewKey">' + esc(key) + '</code>'
+    + '<div class="dev-note">' + esc(rec.day) + ' requests a day, ' + esc(rec.rpm) + ' a minute. Scopes: ' + esc((rec.scopes || []).join(', ')) + '. Expiry: ' + esc(exp.text) + '. Key id: ' + esc(rec.id) + '.</div>'
+    + '<div class="dev-note warn" style="margin-top:8px">Store it now. The Worker keeps only a signed record, so it cannot show this key again. Treat it like a password: send it as <b>Authorization: Bearer ' + esc(key.slice(0, 12)) + '...</b> and never commit it to a public repository.</div>'
+    + '<div class="dev-modal-actions">'
+    + '<button type="button" class="dev-btn primary" data-dev-copy-key><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy key</button>'
+    + '<button type="button" class="dev-btn" data-dev-try-key><i class="fa-solid fa-flask" aria-hidden="true"></i> Try this key in Docs</button>'
+    + '<button type="button" class="dev-btn ghost" data-dev-close>I stored it</button>'
+    + '</div></div>';
+  devModalOpen(html);
+}
+
+/* ---------- modal: confirm (revoke / rotate) ---------- */
+
+function devOpenConfirm(title, text, okLabel, danger, cb) {
+  devState.confirmCb = cb;
+  devModalOpen('<div class="dev-modal-card"><div class="dev-modal-head"><h3 id="devModalTitle">' + esc(title) + '</h3><button type="button" class="dev-modal-x" data-dev-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>'
+    + '<p style="font-size:13.5px;line-height:1.6;color:var(--dev-body);margin:4px 0 0">' + esc(text) + '</p>'
+    + '<div class="dev-modal-actions"><button type="button" class="dev-btn ghost" data-dev-close>Cancel</button><button type="button" class="dev-btn ' + (danger ? 'danger' : 'primary') + '" data-dev-confirm>' + esc(okLabel || 'Confirm') + '</button></div></div>');
+}
+function devFindKey(id) {
+  var list = devState.keys || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function devOpenRevoke(id) {
+  var k = devFindKey(id);
+  if (!k || !devState.unlocked) return;
+  devOpenConfirm('Revoke "' + (k.name || 'Key') + '"?', 'Requests with this key start failing with 401 key_revoked straight away. This cannot be undone: you would need to create a new key. Its usage history today stays in the list.', 'Revoke key', true, function () {
+    devAdminCall('revoke', { id: id }).then(function (r) {
+      if (!r.ok || !r.data || !r.data.ok) { showToast(devErrMsg(r)); return; }
+      k.revoked = true; k.status = 'revoked'; k.revokedAt = r.data.revokedAt || new Date().toISOString();
+      devCacheKeys(); devRenderKeysPane();
+      showToast('Key revoked: it no longer works');
+      devRefreshKeys();
+    });
+  });
+}
+function devOpenRotate(id) {
+  var k = devFindKey(id);
+  if (!k || !devState.unlocked) return;
+  devOpenConfirm('Rotate "' + (k.name || 'Key') + '"?', 'A new key with the same name, scopes, expiry date, daily limit and private setting is created, and this key is revoked at the same moment. Any app still using the old key will get 401 key_revoked until you paste the new one there.', 'Rotate key', false, function () {
+    devAdminCall('rotate', { id: id }).then(function (r) {
+      if (!r.ok || !r.data || !r.data.key) {
+        if (r.status === 409) { devRefreshKeys(); }
+        showToast(devErrMsg(r));
+        return;
+      }
+      var rec = r.data.record;
+      k.revoked = true; k.status = 'revoked'; k.revokedAt = new Date().toISOString();
+      devState.keys = [rec].concat((devState.keys || []).filter(function (x) { return x.id !== rec.id; }));
+      devState.keysAt = Date.now();
+      devCacheKeys(); devRenderKeysPane();
+      devShowGenerated(r.data.key, rec, { title: 'Key rotated', note: 'The old key was revoked. Copy the new key now: it will not be shown again.' });
+    });
+  });
+}
+
+/* ---------- endpoints pane ---------- */
+
+function devEpCard(method, path, desc, meta, samples) {
+  return '<div class="dev-ep"><div class="dev-ep-head"><span class="dev-method ' + (method === 'GET' ? 'get' : 'post') + '">' + method + '</span><span class="dev-path">' + esc(path) + '</span></div>'
+    + '<p>' + desc + '</p>'
+    + (meta ? '<div class="dev-ep-meta">' + meta + '</div>' : '')
+    + (samples ? devCodeBlock(samples) : '')
+    + '</div>';
+}
+
+function devRenderEndpoints() {
+  var pane = $('devPaneEndpoints');
+  if (!pane) return;
+  var base = esc(DEV_URL);
+  var st = devState.status;
+  var html = '<div class="dev-wrap">';
+  html += '<div class="dev-card"><span class="dev-kicker"><i class="fa-solid fa-plug" aria-hidden="true"></i> Base URL</span>'
+    + '<div class="dev-base"><code id="devBaseUrl">' + base + '</code><button type="button" class="dev-btn small" data-dev-copy-base><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button></div>'
+    + '<p style="margin-top:10px">Every endpoint below lives under this Worker address. Send your key in the <span class="dev-inline-code">Authorization</span> header on every call: <span class="dev-inline-code">Authorization: Bearer pf_live_...</span>. Requests and replies are JSON unless you ask for <span class="dev-inline-code">"stream": true</span>, which returns Server-Sent Events.</p>'
+    + '<div class="dev-row"><span class="dev-badge env-live">pf_live_</span><span class="dev-muted dev-small">live key: up to 60 requests a day</span><span class="dev-badge env-test">pf_test_</span><span class="dev-muted dev-small">test key: 10 requests a day, 3 a minute</span></div></div>';
+
+  /* quick start steps */
+  html += '<div class="dev-card"><h3><i class="fa-solid fa-rocket" aria-hidden="true"></i> Five-minute setup</h3><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.6;color:var(--dev-body)">'
+    + '<li>Make sure the Worker has the KV binding <b>MODEL_STATS</b>, then Deploy again. The signing secret is created automatically in KV. The setup list in <b>API Keys</b> shows what is still missing.</li>'
+    + '<li>Open <b>API Keys</b> and tap <b>Create key</b>. Pick Test for a sandbox key (10 a day) or Live for a real one (up to 60 a day), tick only the scopes you need, choose 1 or 2 models for routing and pick a 7 or 30 day expiry. No sign-in or admin secret is needed: this browser keeps a private owner token so it can manage the keys it made.</li>'
+    + '<li>Copy the key from the once-only dialog and keep it out of public code: put it in your server, a Cloudflare Worker secret, or a local <span class="dev-inline-code">.env</span> file that is not committed.</li>'
+    + '<li>Call <span class="dev-inline-code">GET /v1/key</span> to confirm it works and see today\'s limit, then <span class="dev-inline-code">POST /v1/chat/completions</span> with a test message. The Docs tab has a Try it box that does both from this page.</li>'
+    + '</ol></div>';
+
+  /* endpoints */
+  html += '<div class="dev-card"><h3><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Endpoints</h3><p>Seven routes in total. The first three are the essentials; the rest are extras for images and live web data.</p>'
+    + '<div style="display:flex;flex-direction:column;gap:10px">'
+    + devEpCard('POST', '/v1/chat/completions', 'Chat, coding and deep thinking in one OpenAI-style endpoint. Pick a routing alias with <span class="dev-inline-code">model</span> (or leave it out for <span class="dev-inline-code">prisma/auto</span>). Add <span class="dev-inline-code">"stream": true</span> for Server-Sent Events, <span class="dev-inline-code">"web": true</span> for live web results, or an image part for vision.',
+        '<span class="dev-chip">scope: chat</span><span class="dev-chip">code</span><span class="dev-chip">vision</span><span class="dev-chip">web</span>',
+        {
+          curl: 'curl -X POST "' + DEV_URL + '/v1/chat/completions" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"model":"prisma/auto","messages":[{"role":"user","content":"Explain HTTP caching in two sentences."}]}\'',
+          js: 'const res = await fetch(BASE + "/v1/chat/completions", {\n  method: "POST",\n  headers: {\n    "Authorization": "Bearer " + KEY,\n    "Content-Type": "application/json"\n  },\n  body: JSON.stringify({\n    model: "prisma/auto",\n    messages: [{ role: "user", content: "Explain HTTP caching in two sentences." }]\n  })\n});\nconst data = await res.json();\nif (!res.ok) throw new Error(data.error.message);\nconsole.log(data.choices[0].message.content);'
+        })
+    + devEpCard('GET', '/v1/models', 'Lists the four routing aliases the API understands. Each one is a route through the free provider chain, not a single fixed model. Public: no key needed.',
+        '<span class="dev-badge neutral">public</span>',
+        {
+          curl: 'curl "' + DEV_URL + '/v1/models"',
+          js: 'const res = await fetch(BASE + "/v1/models");\nconst { data } = await res.json();\nconsole.log(data.map((m) => m.id)); // prisma/auto, prisma/chat, prisma/code, prisma/think'
+        })
+    + devEpCard('GET', '/v1/health', 'Provider health for the free chain: names, whether each provider is configured, recent success rate and cooldown counts. It never returns API keys, model names or prompts. Public: no key needed.',
+        '<span class="dev-badge neutral">public</span><span class="dev-chip">no secrets</span>',
+        {
+          curl: 'curl "' + DEV_URL + '/v1/health"',
+          js: 'const res = await fetch(BASE + "/v1/health");\nconst health = await res.json();\nfor (const p of health.providers) {\n  console.log(p.name, p.status);\n}'
+        })
+    + devEpCard('GET', '/v1/key', 'Shows what the bearer key is allowed to do and how much of today\'s limit is left. Handy for a live meter in your own dashboard. This call does not count against the daily limit.',
+        '<span class="dev-chip">any valid key</span>',
+        {
+          curl: 'curl "' + DEV_URL + '/v1/key" \\\n  -H "Authorization: Bearer $PRISMA_KEY"',
+          js: 'const res = await fetch(BASE + "/v1/key", {\n  headers: { "Authorization": "Bearer " + KEY }\n});\nconst info = await res.json();\nconsole.log(info.rate.used_today + " of " + info.rate.day + " used today");'
+        })
+    + devEpCard('POST', '/v1/images/generations', 'Text to image on the free image services. Returns <span class="dev-inline-code">b64_json</span> (base64 image data) or <span class="dev-inline-code">url</span> per item, depending on which service answered. Optional <span class="dev-inline-code">history</span> keeps style continuity with earlier prompts.',
+        '<span class="dev-chip">scope: images</span>',
+        {
+          curl: 'curl -X POST "' + DEV_URL + '/v1/images/generations" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"prompt":"A tiny lighthouse on a green hill, flat vector style"}\'',
+          js: 'const res = await fetch(BASE + "/v1/images/generations", {\n  method: "POST",\n  headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },\n  body: JSON.stringify({ prompt: "A tiny lighthouse on a green hill" })\n});\nconst { data } = await res.json();\nconst src = data[0].b64_json ? "data:image/png;base64," + data[0].b64_json : data[0].url;'
+        })
+    + devEpCard('POST', '/v1/search', 'Live news and web search: keyed providers when your Worker has them, then keyless RSS feeds. Up to 12 results with title, url, source and published date. Query max 200 characters; optional <span class="dev-inline-code">"lang": "zh"</span> for Chinese results.',
+        '<span class="dev-chip">scope: web</span>',
+        {
+          curl: 'curl -X POST "' + DEV_URL + '/v1/search" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"query":"open source AI models"}\'',
+          js: 'const res = await fetch(BASE + "/v1/search", {\n  method: "POST",\n  headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },\n  body: JSON.stringify({ query: "open source AI models" })\n});\nconst { items } = await res.json();'
+        })
+    + devEpCard('POST', '/v1/read', 'Safe page reader: fetches a public http or https page, strips it to text and returns the title and up to about 10,000 characters. Private and local addresses are blocked, redirects are re-checked, and the response is capped at 400 KB.',
+        '<span class="dev-chip">scope: web</span>',
+        {
+          curl: 'curl -X POST "' + DEV_URL + '/v1/read" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"url":"https://example.com/"}\'',
+          js: 'const res = await fetch(BASE + "/v1/read", {\n  method: "POST",\n  headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },\n  body: JSON.stringify({ url: "https://example.com/" })\n});\nconst page = await res.json();\nconsole.log(page.title, page.text.length);'
+        })
+    + '</div></div>';
+
+  /* worker checklist live status */
+  var c = (st && st.configured) || {};
+  html += '<div class="dev-card"><h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> Worker checklist <button type="button" class="dev-btn small" data-dev-retry-status><i class="fa-solid fa-rotate" aria-hidden="true"></i> Re-check</button></h3>'
+    + (st ? devSetupList(st) : '<p class="dev-muted">' + (devState.statusErr ? esc(devState.statusErr) : 'Checking the Worker setup...') + '</p>')
+    + (st && st.missing ? '<div class="dev-note err" style="margin-top:10px">' + esc(st.missing) + '</div>' : '')
+    + '<p class="dev-muted dev-small" style="margin-top:10px">The Developer API needs the KV binding <b>MODEL_STATS</b> and both secrets on the Worker. When any of them is missing, <span class="dev-inline-code">/v1/health</span>, <span class="dev-inline-code">/v1/models</span> and <span class="dev-inline-code">/api/dev/status</span> keep working, and every key-authenticated route answers 503 <span class="dev-inline-code">api_not_configured</span> with the exact list of what to add.</p>'
+    + '</div>';
+
+  /* live health */
+  html += '<div class="dev-card"><h3><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Live provider health <button type="button" class="dev-btn small" data-dev-health-refresh' + (devState.healthBusy ? ' disabled' : '') + '><i class="fa-solid fa-' + (devState.healthBusy ? 'spinner fa-spin' : 'satellite-dish') + '" aria-hidden="true"></i> ' + (devState.healthBusy ? 'Checking...' : 'Check provider health') + '</button></h3>'
+    + '<p>Asks <span class="dev-inline-code">GET /v1/health</span> for real: provider names, configuration and tracked health only.</p>'
+    + '<div id="devHealthBox">' + devHealthHtml() + '</div>'
+    + '</div>';
+  html += '</div>';
+  pane.innerHTML = html;
+}
+
+function devHealthHtml() {
+  if (devState.healthErr) return '<div class="dev-note err">' + esc(devState.healthErr) + '</div>';
+  var h = devState.health;
+  if (!h) return '<div class="dev-note">Tap <b>Check provider health</b> to load the current state from your Worker. Nothing is shown here until that request succeeds.</div>';
+  var rows = (h.providers || []).map(function (p) {
+    var meta = p.status === 'not_configured' ? 'Not configured on this Worker' : (p.calls_tracked ? String(p.calls_tracked) + ' calls tracked' + (p.success_rate != null ? ' \u00b7 ' + p.success_rate + '% success' : '') : 'No traffic tracked yet') + (p.rate_limited ? ' \u00b7 ' + p.rate_limited + ' rate limits' : '') + (p.cooling_models ? ' \u00b7 ' + p.cooling_models + ' cooling' : '');
+    return '<div class="dev-health-row"><div style="min-width:0"><b>' + esc(p.name || p.id) + '</b><small>' + esc(meta) + '</small></div><span class="dev-badge ' + esc(p.status || 'unknown') + '">' + esc(String(p.status || 'unknown').replace('_', ' ')) + '</span></div>';
+  }).join('');
+  return '<div class="dev-health">' + rows + '</div><p class="dev-muted dev-small" style="margin-top:8px">Checked ' + esc(devFmtWhen(devState.healthAt)) + ' \u00b7 ' + esc(h.note || '') + '</p>';
+}
+function devLoadHealth() {
+  if (devState.healthBusy) return;
+  devState.healthBusy = true;
+  devState.healthErr = '';
+  var box = $('devHealthBox'); if (box) box.innerHTML = devHealthHtml();
+  var btn = document.querySelector('#devPaneEndpoints [data-dev-health-refresh]');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Checking...'; }
+  devFetchJson('/v1/health', { timeout: 20000 }).then(function (r) {
+    devState.healthBusy = false;
+    if (r.ok && r.data && r.data.ok) { devState.health = r.data; devState.healthAt = Date.now(); devState.healthErr = ''; }
+    else { devState.healthErr = 'GET /v1/health failed: ' + devErrMsg(r); }
+    if (devState.tab === 'endpoints') devRenderEndpoints();
+  });
+}
+
+/* ---------- try it (docs) ---------- */
+
+function devTryHtml() {
+  var info = devState.tryInfo;
+  var meter = '';
+  if (info && info.rate) {
+    var r = info.rate;
+    var pct = Math.max(0, Math.min(100, Math.round((Number(r.used_today) || 0) / Math.max(1, Number(r.day) || 1) * 100)));
+    var cls = pct >= 100 ? ' full' : pct >= 80 ? ' warn' : '';
+    meter = '<div class="dev-try-meter" id="devTryMeter"><div class="dev-row between"><b>' + (info.env === 'test' ? 'Free sandbox' : 'Live key') + ': ' + esc(r.day) + '/day</b><span class="dev-muted dev-small">used ' + esc(r.used_today) + ', ' + esc(r.remaining_today) + ' left today</span></div>'
+      + '<div class="dev-meter' + cls + '" role="img" aria-label="' + esc(String(r.remaining_today) + ' of ' + String(r.day) + ' requests left today') + '"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="dev-muted dev-small" style="margin-top:4px">' + esc(info.name || 'Key') + ' (' + esc(info.id || '') + ') \u00b7 ' + esc(r.rpm) + '/min \u00b7 scopes: ' + esc((info.scopes || []).join(', ')) + ' \u00b7 resets 00:00 UTC' + (info.expires_at ? ' \u00b7 expires ' + esc(String(info.expires_at).slice(0, 10)) : ' \u00b7 never expires') + '</div></div>';
+  }
+  var out = '';
+  if (devState.tryKeyErr) out += '<div class="dev-note err" id="devTryKeyErr" style="margin-top:8px">' + esc(devState.tryKeyErr) + '</div>';
+  var t = devState.tryOut;
+  if (t) {
+    var okStatus = t.status >= 200 && t.status < 300 && !t.error;
+    out += '<div class="dev-try-out" id="devTryOut" aria-live="polite"><span class="dev-try-status"><span class="dev-badge ' + (okStatus ? 'ok' : 'err') + '">' + (t.status ? 'HTTP ' + esc(String(t.status)) : 'Not sent') + '</span>' + (t.label ? '<span class="dev-muted dev-small">' + esc(t.label) + '</span>' : '') + '</span>';
+    if (t.reply) out += '<div class="dev-try-reply">' + esc(t.reply) + '</div>';
+    if (t.error) out += '<div class="dev-note err" style="margin-top:8px">' + esc(t.error) + '</div>';
+    if (t.meta) out += '<div class="dev-muted dev-small" style="margin-top:8px">' + esc(t.meta) + '</div>';
+    out += '</div>';
+  } else {
+    out += '<div class="dev-try-out" id="devTryOut" aria-live="polite"><span class="dev-muted">' + (devState.tryBusy ? 'Waiting for the Worker to answer...' : 'Nothing sent yet. The real HTTP status, reply and routing details from your Worker appear here.') + '</span></div>';
+  }
+  return '<div class="dev-try" id="devTry">'
+    + '<h3><i class="fa-solid fa-flask" aria-hidden="true"></i> Try it <span class="dev-badge neutral">live request to your Worker</span></h3>'
+    + '<p class="dev-muted">Paste a key below: it stays in this page, is never saved and is cleared when you close the tab. <b>Check key</b> calls <span class="dev-inline-code">GET /v1/key</span> and shows the live limit meter. <b>Send test message</b> calls <span class="dev-inline-code">POST /v1/chat/completions</span> on the free routing chain and counts as one request.</p>'
+    + '<div class="dev-try-grid">'
+    + '<div class="dev-field" style="margin-bottom:0"><label for="devTryKey">API key</label><input class="dev-input" id="devTryKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="pf_live_... or pf_test_..." value="' + esc(devState.tryKey) + '"></div>'
+    + '<div class="dev-row"><button type="button" class="dev-btn" data-dev-try-check' + (devState.tryKeyBusy ? ' disabled' : '') + '><i class="fa-solid fa-' + (devState.tryKeyBusy ? 'spinner fa-spin' : 'gauge-high') + '" aria-hidden="true"></i> ' + (devState.tryKeyBusy ? 'Checking...' : 'Check key') + '</button><button type="button" class="dev-btn ghost" data-dev-try-clear><i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear key</button></div>'
+    + '</div>'
+    + meter
+    + '<div class="dev-try-grid">'
+    + '<div class="dev-field" style="margin-bottom:0"><label for="devTryMsg">Test message</label><input class="dev-input" id="devTryMsg" type="text" maxlength="500" autocomplete="off" placeholder="Say hello in one short sentence." value="' + esc(devState.tryMsg) + '"></div>'
+    + '<div class="dev-row"><button type="button" class="dev-btn primary" data-dev-try-send' + (devState.tryBusy ? ' disabled' : '') + '><i class="fa-solid fa-' + (devState.tryBusy ? 'spinner fa-spin' : 'paper-plane') + '" aria-hidden="true"></i> ' + (devState.tryBusy ? 'Waiting for a model...' : 'Send test message') + '</button></div>'
+    + '</div>'
+    + out
+    + '</div>';
+}
+function devRefreshTry() {
+  var el = $('devTry');
+  if (!el || !el.parentNode) return;
+  var tmp = document.createElement('div');
+  tmp.innerHTML = devTryHtml();
+  var next = tmp.firstChild;
+  if (next) el.parentNode.replaceChild(next, el);
+}
+function devTryKeyValue() {
+  var i = $('devTryKey');
+  if (i) devState.tryKey = String(i.value || '').trim();
+  return devState.tryKey;
+}
+function devTryCheckKey() {
+  var key = devTryKeyValue();
+  if (!key) { devState.tryKeyErr = 'Paste a key first, or create one in the API Keys tab.'; devRefreshTry(); return Promise.resolve(); }
+  devState.tryKeyBusy = true;
+  devState.tryKeyErr = '';
+  devRefreshTry();
+  return devFetchJson('/v1/key', { key: key, timeout: 20000 }).then(function (r) {
+    devState.tryKeyBusy = false;
+    if (r.ok && r.data && r.data.ok) { devState.tryInfo = r.data; devState.tryKeyErr = ''; }
+    else {
+      devState.tryInfo = null;
+      devState.tryKeyErr = 'GET /v1/key failed (' + (r.status ? 'HTTP ' + r.status : 'network error') + '): ' + devErrMsg(r);
+    }
+    devRefreshTry();
+  });
+}
+function devTrySend() {
+  var key = devTryKeyValue();
+  var msgEl = $('devTryMsg');
+  if (msgEl) devState.tryMsg = String(msgEl.value || '').slice(0, 500);
+  var msg = String(devState.tryMsg || '').trim();
+  if (!key) { devState.tryKeyErr = 'Paste a key first, or create one in the API Keys tab.'; devRefreshTry(); return; }
+  if (!msg) { devState.tryOut = { status: 0, error: 'Type a test message first.' }; devRefreshTry(); return; }
+  if (devState.tryBusy) return;
+  devState.tryBusy = true;
+  devState.tryOut = null;
+  devState.tryKeyErr = '';
+  devRefreshTry();
+  devFetchJson('/v1/chat/completions', { key: key, method: 'POST', body: { model: 'prisma/auto', messages: [{ role: 'user', content: msg }] }, timeout: 150000 }).then(function (r) {
+    devState.tryBusy = false;
+    var d = r.data;
+    if (r.ok && d && d.choices && d.choices[0]) {
+      var pr = d.prisma || {};
+      var meta = 'task ' + (pr.task || '') + ' \u00b7 provider ' + (pr.provider || 'unknown') + (pr.model ? ' \u00b7 model ' + pr.model : '') + (pr.fallback ? ' \u00b7 backup: ' + (pr.backup || 'yes') : '') + ' \u00b7 tokens ' + ((d.usage && d.usage.total_tokens) || '?') + ' (estimated)' + (pr.sources && pr.sources.length ? ' \u00b7 ' + pr.sources.length + ' web sources' : '');
+      devState.tryOut = { status: r.status, label: d.model || 'prisma/auto', reply: String((d.choices[0].message && d.choices[0].message.content) || ''), meta: meta };
+    } else {
+      devState.tryOut = { status: r.status, error: devErrMsg(r), label: (d && d.error && d.error.code) || '' };
+    }
+    devRefreshTry();
+    if (devState.tryOut && devState.tryOut.status && devState.tryOut.status !== 401 && devState.tryOut.status !== 403) devTryCheckKey();
+  });
+}
+
+/* ---------- docs: builder, content, search, try-it glue ---------- */
+
+function devParams(rows) {
+  return '<div class="dev-table-scroll"><table class="dev-params"><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>'
+    + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + r[2] + '</td></tr>'; }).join('')
+    + '</tbody></table></div>';
+}
+function devErrTable(rows) {
+  return '<div class="dev-table-scroll"><table class="dev-params"><thead><tr><th>HTTP</th><th>Code</th><th>Meaning</th></tr></thead><tbody>'
+    + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + r[2] + '</td></tr>'; }).join('')
+    + '</tbody></table></div>';
+}
+function devChip(s) { return '<span class="dev-inline-code">' + esc(s) + '</span>'; }
+
+function devDocSections() {
+  var B = DEV_URL;
+  var chatUrl = B + '/v1/chat/completions';
+  return [
+    {
+      id: 'quick-start', title: 'Quick Start', body: function () {
+        return `
+<p>Prisma's Developer API is an OpenAI-style HTTP interface that runs on the same Cloudflare Worker as the chat app. You send messages, the Worker routes them through its free model providers and streams or returns the answer. There is no SDK to install, no billing account and no card: you only need a key created on the <b>API Keys</b> tab.</p>
+<h4>1. Get a key</h4>
+<p>Open <b>API Keys</b> (no sign-in: this browser gets a private owner token automatically), tap <b>Create key</b> and copy the key from the once-only dialog. Start with a <span class="dev-inline-code">pf_test_</span> key while you wire things up; it is capped at 10 requests a day and 3 a minute. Live keys top out at 60 a day and 6 a minute, and every key expires after 7 or 30 days.</p>
+<h4>2. Send a first request</h4>
+<p>Every call goes to <span class="dev-inline-code">${esc(B)}</span> with your key in the <span class="dev-inline-code">Authorization</span> header.</p>
+${devCodeBlock({
+  curl: `curl -X POST "${chatUrl}" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"prisma/auto","messages":[{"role":"user","content":"Explain HTTP caching in two sentences."}]}'`,
+  javascript: `const BASE = "${B}";\nconst KEY = process.env.PRISMA_KEY; // never hard-code a key in public frontend code\n\nconst res = await fetch(BASE + "/v1/chat/completions", {\n  method: "POST",\n  headers: {\n    "Authorization": "Bearer " + KEY,\n    "Content-Type": "application/json"\n  },\n  body: JSON.stringify({\n    model: "prisma/auto",\n    messages: [{ role: "user", content: "Explain HTTP caching in two sentences." }]\n  })\n});\n\nconst data = await res.json();\nif (!res.ok) throw new Error(data.error.message);\nconsole.log(data.choices[0].message.content);`,
+  python: `import json, os, urllib.request\n\nBASE = "${B}"\nKEY = os.environ["PRISMA_KEY"]\n\nreq = urllib.request.Request(\n    BASE + "/v1/chat/completions",\n    data=json.dumps({\n        "model": "prisma/auto",\n        "messages": [{"role": "user", "content": "Explain HTTP caching in two sentences."}],\n    }).encode(),\n    headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"},\n    method="POST",\n)\nwith urllib.request.urlopen(req, timeout=180) as res:\n    data = json.loads(res.read().decode())\nprint(data["choices"][0]["message"]["content"])`
+})}
+<h4>3. Read the reply</h4>
+${devCodeBlock({
+  json: `{\n  "id": "chatcmpl-9xK2mQ0aB7cD",\n  "object": "chat.completion",\n  "created": 1798243200,\n  "model": "prisma/auto",\n  "choices": [\n    {\n      "index": 0,\n      "message": { "role": "assistant", "content": "HTTP caching stores copies of responses..." },\n      "finish_reason": "stop"\n    }\n  ],\n  "usage": { "prompt_tokens": 14, "completion_tokens": 41, "total_tokens": 55 },\n  "prisma": {\n    "task": "chat",\n    "provider": "cloudflare",\n    "model": "@cf/meta/llama-..." ,\n    "usage_estimated": true\n  }\n}`
+})}
+<p>The <span class="dev-inline-code">choices[0].message.content</span> field is the answer. The extra <span class="dev-inline-code">prisma</span> object tells you which task was chosen, which free provider actually answered and whether a backup provider was used. Token counts are estimates (roughly four characters per token).</p>`;
+      }
+    },
+    {
+      id: 'authentication', title: 'Authentication', body: function () {
+        return `
+<p>Every key-authenticated request carries the key as a bearer token:</p>
+${devCodeBlock({ text: `Authorization: Bearer pf_live_...` })}
+<p>Keys come in two environments, told apart by their prefix:</p>
+${devParams([
+  ['pf_live_', 'live key', 'For apps you run yourself. Daily limit is chosen at creation, from 1 up to 60 requests a day, at most 6 a minute.'],
+  ['pf_test_', 'test key', 'Sandbox key for wiring things up. Always capped at 10 requests a day and 3 a minute. It reaches the same free models as a live key.']
+])}
+<h4>What is inside a key</h4>
+<p>A key looks like <span class="dev-inline-code">pf_live_&lt;payload&gt;.&lt;signature&gt;</span>. The payload is base64url-encoded JSON with the key id, name, environment, issue time, expiry, scopes, daily limit, per-minute limit and private flag. The signature is an HMAC-SHA256 of everything before the dot, made with the Worker secret <span class="dev-inline-code">PRISMA_API_HMAC_SECRET</span>.</p>
+<p>On each request the Worker checks the format, verifies the signature, checks the expiry, looks the key id up in the revoke list stored in KV, checks the scope the request needs and counts the request against the daily limit. Nothing is trusted from the client except the key itself.</p>
+<h4>Scopes</h4>
+${devParams([
+  ['chat', 'scope', 'Chat completions that stay on the chat route: ' + devChip('prisma/chat') + ' and most ' + devChip('prisma/auto') + ' requests.'],
+  ['code', 'scope', 'Coding and deep thinking: ' + devChip('prisma/code') + ', ' + devChip('prisma/think') + ', or ' + devChip('task') + ' set to ' + devChip('code') + ' or ' + devChip('think') + '.'],
+  ['vision', 'scope', 'Image inputs in chat, sent as data: URLs or bare base64, up to 6 MB.'],
+  ['web', 'scope', 'The ' + devChip('web') + ' option on chat, plus ' + devChip('/v1/search') + ' and ' + devChip('/v1/read') + '.'],
+  ['images', 'scope', devChip('POST /v1/images/generations') + '.']
+])}
+<p>A key with no matching scope gets <span class="dev-inline-code">403 scope_required</span> and the request does not count against its limit.</p>
+<h4>Keys are shown once</h4>
+<p>The Worker stores only a record of each key (id, name, scopes, limits, expiry) and never the full key string. That is why the full key appears exactly once, in the dialog right after you create or rotate it. If you lose it, rotate the key: the old key stops working immediately and you get a fresh one with the same settings.</p>
+<div class="dev-note warn">A key is a bearer token: whoever holds it can spend its daily quota. Keep keys in your server, a Worker secret or a local file that is not committed. Never ship a key inside a public website or app without your own proxy in front of it.</div>`;
+      }
+    },
+    {
+      id: 'chat-api', title: 'Chat API', body: function () {
+        return `
+<p><span class="dev-inline-code">POST /v1/chat/completions</span> is the main endpoint. It handles chat, coding, deep thinking, vision, live web results and streaming through one request shape.</p>
+<h4>Request body</h4>
+${devParams([
+  ['model', 'string', 'Optional. One of the routing aliases: ' + devChip('prisma/auto') + ' (default), ' + devChip('prisma/chat') + ', ' + devChip('prisma/code') + ', ' + devChip('prisma/think') + '. Leave it out and ' + devChip('prisma/auto') + ' is used.'],
+  ['messages', 'array', 'Required. 1 to 60 messages, each with ' + devChip('role') + ' (' + devChip('system') + ', ' + devChip('user') + ' or ' + devChip('assistant') + ') and ' + devChip('content') + '. Content is a string, or an array of parts when you attach an image. Total request text is capped at 32,000 characters.'],
+  ['task', 'string', 'Optional, only used when the model is ' + devChip('prisma/auto') + ': ' + devChip('chat') + ', ' + devChip('code') + ' or ' + devChip('think') + '. Without it the task is inferred from your last user message.'],
+  ['stream', 'boolean', 'Optional. ' + devChip('true') + ' returns Server-Sent Events as the answer is written. Default ' + devChip('false') + '.'],
+  ['web', 'boolean', 'Optional. ' + devChip('true') + ' runs a live web search for the last user message first and gives the results to the model; the reply lists them in ' + devChip('prisma.sources') + '. Needs the ' + devChip('web') + ' scope.'],
+  ['web_search', 'boolean', 'Alias of ' + devChip('web') + '.']
+])}
+<p>Other OpenAI fields such as <span class="dev-inline-code">temperature</span>, <span class="dev-inline-code">top_p</span>, <span class="dev-inline-code">max_tokens</span> or <span class="dev-inline-code">tools</span> are accepted in the body but not used: output length and sampling are chosen per task by the Worker so the free models stay inside their limits.</p>
+<h4>Response</h4>
+${devCodeBlock({
+  json: `{\n  "id": "chatcmpl-4Tg8Lm2Qx1",\n  "object": "chat.completion",\n  "created": 1798243200,\n  "model": "prisma/chat",\n  "choices": [\n    {\n      "index": 0,\n      "message": { "role": "assistant", "content": "..." },\n      "finish_reason": "stop"\n    }\n  ],\n  "usage": { "prompt_tokens": 12, "completion_tokens": 80, "total_tokens": 92 },\n  "prisma": {\n    "task": "chat",\n    "provider": "zhipu",\n    "model": "glm-4.7-flash",\n    "backup": "Zhipu GLM",\n    "fallback": true,\n    "usage_estimated": true\n  }\n}`
+})}
+${devParams([
+  ['id', 'string', 'Request id, starts with ' + devChip('chatcmpl-') + '.'],
+  ['model', 'string', 'The alias you asked for (or ' + devChip('prisma/auto') + '), not the underlying model.'],
+  ['choices[0].message.content', 'string', 'The answer text.'],
+  ['usage', 'object', 'Estimated token counts: characters divided by four, rounded up. Always labelled by ' + devChip('prisma.usage_estimated: true') + '.'],
+  ['prisma.task', 'string', 'The route that ran: ' + devChip('chat') + ', ' + devChip('code') + ', ' + devChip('think') + ' or ' + devChip('vision') + '.'],
+  ['prisma.provider', 'string', 'The free provider that actually answered: ' + devChip('cloudflare') + ', ' + devChip('zhipu') + ', ' + devChip('openrouter') + ', ' + devChip('ovhcloud') + ', ' + devChip('kilogateway') + ', ' + devChip('qwen') + ' or ' + devChip('pollinations') + '.'],
+  ['prisma.model', 'string', 'The provider\'s own model name.'],
+  ['prisma.backup', 'string', 'Human name of the provider, present when a backup provider answered.'],
+  ['prisma.fallback', 'boolean', 'Present and ' + devChip('true') + ' when the answer came from a backup provider after the first choice failed.'],
+  ['prisma.sources', 'array', 'Only with ' + devChip('web: true') + ': the live results that were given to the model.']
+])}
+<h4>Streaming</h4>
+<p>With <span class="dev-inline-code">"stream": true</span> the response has <span class="dev-inline-code">Content-Type: text/event-stream</span> and a series of <span class="dev-inline-code">data:</span> lines, ending with <span class="dev-inline-code">data: [DONE]</span>. Every event is a chat completion chunk in the familiar OpenAI shape. Reasoning tokens from thinking models arrive as <span class="dev-inline-code">delta.reasoning_content</span>; the answer arrives as <span class="dev-inline-code">delta.content</span>. The last chunk has <span class="dev-inline-code">finish_reason: "stop"</span> plus the estimated <span class="dev-inline-code">usage</span> and the <span class="dev-inline-code">prisma</span> object.</p>
+${devCodeBlock({
+  sse: `data: {"id":"chatcmpl-7Qa1","object":"chat.completion.chunk","created":1798243200,"model":"prisma/chat","choices":[{"index":0,"delta":{"reasoning_content":"The user wants"},"finish_reason":null}]}\n\ndata: {"id":"chatcmpl-7Qa1","object":"chat.completion.chunk","created":1798243200,"model":"prisma/chat","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}\n\ndata: {"id":"chatcmpl-7Qa1","object":"chat.completion.chunk","created":1798243200,"model":"prisma/chat","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}\n\ndata: {"id":"chatcmpl-7Qa1","object":"chat.completion.chunk","created":1798243200,"model":"prisma/chat","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":6,"completion_tokens":3,"total_tokens":9},"prisma":{"task":"chat","provider":"zhipu","model":"glm-4.7-flash","backup":"Zhipu GLM","fallback":true,"usage_estimated":true}}\n\ndata: [DONE]`
+})}
+<p>If something goes wrong mid-stream, the Worker sends one chunk with an <span class="dev-inline-code">error</span> object and no choices, then <span class="dev-inline-code">[DONE]</span>. Check for <span class="dev-inline-code">chunk.error</span> before reading <span class="dev-inline-code">chunk.choices[0]</span>. If a provider sends no text at all, the Worker moves on to the next provider before the stream closes, so a fallback can happen after the first chunks have already arrived.</p>`;
+      }
+    },
+    {
+      id: 'coding', title: 'Coding Mode', body: function () {
+        return `
+<p>Coding requests take a different route. Instead of the cheap chat models, the Worker starts with the strongest free coding models and only falls back to Cloudflare Workers AI as a safety net. Ask for it in one of three ways:</p>
+${devParams([
+  ['model: "prisma/code"', 'alias', 'Coding route with the single-file output rule applied.'],
+  ['model: "prisma/think"', 'alias', 'Deep reasoning route: proofs, planning, tricky debugging, system design. No single-file rule.'],
+  ['task: "code" | "think"', 'field', 'With ' + devChip('model: "prisma/auto"') + ', forces the route without changing the alias in the response.']
+])}
+<p>All three need the <span class="dev-inline-code">code</span> scope. <span class="dev-inline-code">prisma/auto</span> also picks this route by itself when your last user message looks like a build request (words like write, build, fix, debug together with code, function, script, game, app, website, html, python and similar, or a pasted code fence).</p>
+<h4>What the code route changes</h4>
+<ul>
+<li><b>Provider order.</b> OpenRouter, OVHcloud AI Endpoints, Kilo Gateway, Zhipu and Qwen are tried before Cloudflare Workers AI. The chat route goes the other way round for casual messages.</li>
+<li><b>The output rule.</b> For <span class="dev-inline-code">prisma/code</span> and <span class="dev-inline-code">task: "code"</span> the Worker adds one system instruction: put each complete working file in its own fenced block (the default file is <span class="dev-inline-code">index.html</span>), never truncate a file and never write "rest of code here". Write separate files only when asked, and link them with relative paths.</li>
+<li><b>Long answers.</b> Coding replies can be long. Use <span class="dev-inline-code">"stream": true</span> so your app shows progress while the model writes, instead of waiting for one big JSON body.</li>
+</ul>
+${devCodeBlock({
+  curl: `curl -N -X POST "${chatUrl}" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"prisma/code","stream":true,"messages":[{"role":"user","content":"Write a single-file HTML canvas game: a paddle bounces a ball and the player clicks to start."}]}'`,
+  javascript: `const res = await fetch(BASE + "/v1/chat/completions", {\n  method: "POST",\n  headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },\n  body: JSON.stringify({\n    model: "prisma/code",\n    stream: true,\n    messages: [\n      { role: "system", content: "You are a senior front-end engineer. Plain JavaScript, no frameworks." },\n      { role: "user", content: "Write a single-file HTML canvas game: a paddle bounces a ball and the player clicks to start." }\n    ]\n  })\n});\n// Read the SSE stream as shown in the Chat API section; collect delta.content into one string.`,
+  python: `body = {\n    "model": "prisma/code",\n    "messages": [\n        {"role": "user", "content": "Write a Python function that merges two sorted lists, with tests."}\n    ],\n}`
+})}
+<h4>Tips that make coding replies better</h4>
+<ul>
+<li>Put your requirements in one clear user message: language, what it must do, what to avoid. State code and error messages go in a <span class="dev-inline-code">user</span> message too.</li>
+<li>Mention the file names you want if the result should be more than one file; otherwise expect a single self-contained file.</li>
+<li>The API does not run or test code. What comes back is text, so review it and run it in your own environment.</li>
+<li>The API does not auto-continue a cut-off answer the way the Prisma chat app does. If a reply ends mid-file, send the conversation back with a message like "continue from line 120" and <span class="dev-inline-code">model: "prisma/code"</span>.</li>
+</ul>`;
+      }
+    },
+    {
+      id: 'vision-images-web', title: 'Vision, Images & Web', body: function () {
+        return `
+<h4>Vision: images in chat</h4>
+<p>Attach an image by sending message content as an array with a text part and an image part. The image must be a <span class="dev-inline-code">data:</span> URL (or bare base64) and at most 6 MB after decoding. Remote image URLs are rejected on purpose: the API never fetches an image from a URL you give it, so it cannot be used to probe your network. Needs the <span class="dev-inline-code">vision</span> scope; the response has <span class="dev-inline-code">prisma.task: "vision"</span>.</p>
+${devCodeBlock({
+  json: `{\n  "messages": [\n    {\n      "role": "user",\n      "content": [\n        { "type": "text", "text": "What is in this picture? Answer in two sentences." },\n        { "type": "image_url", "image_url": { "url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..." } }\n      ]\n    }\n  ]\n}`,
+  javascript: `// Browser: turn a File the user picked into a data URL, then send it.\nfunction fileToDataUrl(file) {\n  return new Promise((resolve, reject) => {\n    const reader = new FileReader();\n    reader.onload = () => resolve(reader.result);\n    reader.onerror = () => reject(reader.error);\n    reader.readAsDataURL(file);\n  });\n}\n\nasync function describe(file, question) {\n  const dataUrl = await fileToDataUrl(file);\n  const res = await fetch(BASE + "/v1/chat/completions", {\n    method: "POST",\n    headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },\n    body: JSON.stringify({\n      messages: [{\n        role: "user",\n        content: [\n          { type: "text", text: question },\n          { type: "image_url", image_url: { url: dataUrl } }\n        ]\n      }]\n    })\n  });\n  const data = await res.json();\n  if (!res.ok) throw new Error(data.error.message);\n  return data.choices[0].message.content;\n}`,
+  python: `import base64, json, urllib.request\n\nwith open("photo.jpg", "rb") as f:\n    data_url = "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()\n\nbody = {\n    "messages": [{\n        "role": "user",\n        "content": [\n            {"type": "text", "text": "What is in this picture?"},\n            {"type": "image_url", "image_url": {"url": data_url}},\n        ],\n    }]\n}`
+})}
+<p>Cloudflare Workers AI vision is tried first; if it is unavailable, the keyed backup providers that can see images are used and <span class="dev-inline-code">prisma.fallback</span> becomes <span class="dev-inline-code">true</span>. Streaming works for vision too.</p>
+<h4>Images: text to image</h4>
+<p><span class="dev-inline-code">POST /v1/images/generations</span> with <span class="dev-inline-code">{ "prompt": "..." }</span> (max 2000 characters) and optional <span class="dev-inline-code">"history"</span> (up to 600 characters describing earlier pictures for style continuity). Needs the <span class="dev-inline-code">images</span> scope. The free image services are tried in order; the reply tells you which one answered.</p>
+${devCodeBlock({
+  json: `// Request\n{ "prompt": "A tiny lighthouse on a green hill, flat vector style", "history": "same palette as before: teal, cream, coral" }\n\n// Response (one item; either b64_json or url is present)\n{\n  "created": 1798243200,\n  "data": [\n    { "b64_json": "iVBORw0KGgoAAAANSUhEUg...", "revised_prompt": "A tiny lighthouse on a green hill, flat vector style" }\n  ],\n  "prisma": { "model": "@cf/black-forest-labs/flux-1-schnell", "service": "Cloudflare Workers AI" }\n}`
+})}
+<h4>Web: live results inside a chat reply</h4>
+<p>Add <span class="dev-inline-code">"web": true</span> to <span class="dev-inline-code">/v1/chat/completions</span> (scope <span class="dev-inline-code">web</span>). The Worker searches the live web for your last user message, adds up to eight results to the model as dated context, and returns them in <span class="dev-inline-code">prisma.sources</span> so you can show citations. If no results come back, the chat still answers normally and <span class="dev-inline-code">sources</span> is omitted.</p>
+${devCodeBlock({
+  curl: `curl -X POST "${chatUrl}" \\\n  -H "Authorization: Bearer $PRISMA_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"prisma/chat","web":true,"messages":[{"role":"user","content":"What happened in open source AI this week?"}]}'`,
+  json: `"prisma": {\n  "task": "chat",\n  "provider": "zhipu",\n  "model": "glm-4.7-flash",\n  "sources": [\n    { "title": "Headline one", "url": "https://...", "source": "Example News" },\n    { "title": "Headline two", "url": "https://...", "source": "Example News" }\n  ],\n  "usage_estimated": true\n}`
+})}
+<h4>Search on its own</h4>
+<p><span class="dev-inline-code">POST /v1/search</span> with <span class="dev-inline-code">{ "query": "...", "lang": "zh" }</span> returns up to 12 items: title, url, source and published date when the feed provides it. <span class="dev-inline-code">lang</span> is optional and only switches the feeds to Chinese when it is <span class="dev-inline-code">"zh"</span>. The response names which source answered in <span class="dev-inline-code">source</span>. Needs the <span class="dev-inline-code">web</span> scope.</p>
+${devCodeBlock({
+  json: `{\n  "ok": true,\n  "query": "open source AI models",\n  "count": 2,\n  "source": "Google News RSS",\n  "items": [\n    { "title": "Headline one", "url": "https://...", "source": "Example News", "published": "2026-12-25T10:00:00.000Z" }\n  ]\n}`
+})}
+<h4>Read a page safely</h4>
+<p><span class="dev-inline-code">POST /v1/read</span> with <span class="dev-inline-code">{ "url": "https://..." }</span> fetches one public http or https page and returns its title and main text (up to about 10,000 characters, with <span class="dev-inline-code">truncated</span> set when there was more). It is the same SSRF-protected reader the chat app uses: local and private addresses, link-local ranges, the Worker's own network and non-http schemes are refused with <span class="dev-inline-code">400 blocked_url</span>, redirects are re-checked, the read stops at 400 KB and times out after 8 seconds. Needs the <span class="dev-inline-code">web</span> scope.</p>
+${devCodeBlock({
+  json: `// Request\n{ "url": "https://example.com/article" }\n\n// Response\n{ "ok": true, "url": "https://example.com/article", "title": "Article title", "status": 200, "text": "Main text of the page...", "truncated": false }`
+})}`;
+      }
+    },
+    {
+      id: 'models-routing', title: 'Models & Auto-Routing', body: function () {
+        return `
+<p>The API exposes four routing aliases instead of a long list of provider models. Each alias is a route through the free provider chain, so the actual model behind a reply can change from request to request and is always reported back in <span class="dev-inline-code">prisma</span>.</p>
+${devParams([
+  ['prisma/auto', 'alias', 'Default. Uses ' + devChip('task') + ' if you sent one, otherwise infers it: code for build-style requests or pasted code, think for proofs, step-by-step reasoning, design and deep analysis, chat for everything else.'],
+  ['prisma/chat', 'alias', 'Everyday chat on the chat chain. Casual messages start with the cheapest Cloudflare model; complex ones are mirrored to Zhipu GLM first when the Worker has a Zhipu key.'],
+  ['prisma/code', 'alias', 'Coding chain, strongest free coders first, with the single-file output rule applied.'],
+  ['prisma/think', 'alias', 'Deep reasoning on the coding / thinking chain, without the code rule.']
+])}
+<h4>Provider order</h4>
+${devParams([
+  ['chat', 'chain', 'Zhipu GLM first for complex questions (when configured), then Cloudflare Workers AI, then the remaining free providers in order, then the keyless Pollinations relay.'],
+  ['code / think', 'chain', 'OpenRouter, OVHcloud AI Endpoints, Kilo Gateway, Zhipu, Qwen, then Cloudflare Workers AI as the safety net, then the keyless relay.']
+])}
+<p>If a provider is not configured, rate limited, cooling down, errors, or finishes without sending any text, the Worker moves on to the next one inside the same request. That is why a successful reply can still say <span class="dev-inline-code">"fallback": true</span> and name a backup provider. If every provider fails you get <span class="dev-inline-code">502</span> or <span class="dev-inline-code">503</span> with <span class="dev-inline-code">no_model_available</span>.</p>
+<h4>What you cannot choose through the API</h4>
+<p>There is no parameter to pin a specific provider or model name, and no way to pass your own provider keys: the API only ever uses the secrets already on the Worker. Use <span class="dev-inline-code">GET /v1/models</span> for the alias list and <span class="dev-inline-code">GET /v1/health</span> for provider names and their recent health. The Model Observatory inside the app shows the same data as charts.</p>
+${devCodeBlock({
+  curl: `curl "${B}/v1/models"`,
+  json: `{\n  "object": "list",\n  "data": [\n    { "id": "prisma/auto", "object": "model", "owned_by": "prisma", "task": "auto", "description": "Auto: chat, code or deep thinking is chosen from the message." },\n    { "id": "prisma/chat", "object": "model", "owned_by": "prisma", "task": "chat", "description": "..." },\n    { "id": "prisma/code", "object": "model", "owned_by": "prisma", "task": "code", "description": "..." },\n    { "id": "prisma/think", "object": "model", "owned_by": "prisma", "task": "think", "description": "..." }\n  ]\n}`
+})}`;
+      }
+    },
+    {
+      id: 'rate-limits', title: 'Rate Limits & Fair Use', body: function () {
+        return `
+<p>Every key has a daily cap and a per-minute cap. Both are set when the key is created and baked into its signature, so they cannot be raised by editing a request. There is no unlimited option: every model behind the API is a free-tier model shared with the Prisma chat app.</p>
+${devParams([
+  ['Live key', 'ceiling', 'Up to 60 requests a day and 6 a minute. Presets: Sandbox (5/day, 1/min), Dev (20/day, 3/min), Builder (40/day, 5/min), Maximum (60/day, 6/min), or Custom within the ceiling. Each browser may hold 5 active keys and the Worker mints at most 250 keys a day in total.'],
+  ['Test key', 'ceiling', 'Always 10 requests a day and 3 a minute. The daily limit cannot be raised for a test key; create a live key for up to 60 a day.']
+])}
+<h4>What counts</h4>
+<ul>
+<li>Counted: <span class="dev-inline-code">POST /v1/chat/completions</span>, <span class="dev-inline-code">POST /v1/images/generations</span>, <span class="dev-inline-code">POST /v1/search</span>, <span class="dev-inline-code">POST /v1/read</span>. Each successful check counts as one request, whether it streams or not.</li>
+<li>Not counted: <span class="dev-inline-code">GET /v1/key</span>, <span class="dev-inline-code">GET /v1/models</span>, <span class="dev-inline-code">GET /v1/health</span>, and requests rejected for a missing scope or invalid body.</li>
+<li>The day is a UTC day. It resets at 00:00 UTC; the exact time is in <span class="dev-inline-code">GET /v1/key</span> under <span class="dev-inline-code">rate.resets_at</span>.</li>
+</ul>
+<h4>Limit headers</h4>
+${devCodeBlock({ text: `X-RateLimit-Limit: 100\nX-RateLimit-Remaining: 87\nX-RateLimit-Reset: 1798243200        (seconds since the Unix epoch, start of the next UTC day)` })}
+<p>When a limit is hit the API answers <span class="dev-inline-code">429</span> with <span class="dev-inline-code">Retry-After: 60</span> and one of two codes: <span class="dev-inline-code">daily_limit_reached</span> (wait for the UTC reset) or <span class="dev-inline-code">rate_limit_exceeded</span> (slow down; the per-minute window is a rolling 60 seconds).</p>
+${devCodeBlock({
+  json: `{\n  "error": {\n    "message": "Daily limit reached (100 requests per day for this key). It resets at 00:00 UTC.",\n    "type": "rate_limit_error",\n    "param": null,\n    "code": "daily_limit_reached"\n  }\n}`
+})}
+<h4>How exact is the count?</h4>
+<p>Counters live in the <span class="dev-inline-code">MODEL_STATS</span> KV namespace and also in the memory of the Worker isolate handling your request. Cloudflare KV is eventually consistent across data centers, so a burst of requests arriving at different edge locations at the same moment can let a few extra requests through before the counters agree. The per-minute window is tracked per isolate. Treat the limits as fair-use caps that are enforced on a best-effort basis, not as a billing meter.</p>
+<div class="dev-note warn"><b>Fair use.</b> A key that hammers the chain can push free providers into cooldowns that affect every Prisma user. Keep polling loops gentle, use <span class="dev-inline-code">stream: true</span> for long answers instead of retrying, and use a test key while developing.</div>`;
+      }
+    },
+    {
+      id: 'security', title: 'Security & Safety', body: function () {
+        return `
+<p>The Developer Platform is built so that a leaked key is the worst thing that can happen, and even then it is limited and revocable.</p>
+<h4>On the Worker</h4>
+<ul>
+<li><b>Signing secret stays on the Worker.</b> Keys are HMAC-signed. <span class="dev-inline-code">PRISMA_API_HMAC_SECRET</span> is used when you set it; otherwise the Worker generates one and keeps it in KV (<span class="dev-inline-code">pf_meta:hmac</span>). It never leaves Cloudflare. The optional <span class="dev-inline-code">PRISMA_ADMIN_SECRET</span> only unlocks every key on the Worker for you; normal browsers manage the keys they created with their owner token. If you change the signing secret later, every existing key stops working.</li>
+<li><b>Stateless verification.</b> The signature is checked with Web Crypto on every request, then the key id is checked against the revoke list and the scope and daily limit are enforced before any model is called.</li>
+<li><b>Provider keys stay server-side.</b> The API never accepts an API key for Zhipu, OpenRouter, Qwen and so on from a client, and no response includes <span class="dev-inline-code">env</span> values. <span class="dev-inline-code">GET /v1/health</span> returns provider names and health only.</li>
+<li><b>Input caps.</b> 60 messages, 32,000 characters, 2000-character image prompts, 200-character search queries, 6 MB images, 500-character history. Bodies are parsed as JSON only.</li>
+<li><b>No open proxy.</b> The only URL the API fetches on your behalf is through the existing SSRF-protected reader behind <span class="dev-inline-code">/v1/read</span>; remote image URLs are refused, not downloaded.</li>
+<li><b>No conversation logging.</b> The Developer API does not write prompts or replies to KV or anywhere else. KV holds key records, the revoke list, daily counters and the model health statistics that already existed. Private mode keeps a key out of shared usage views.</li>
+</ul>
+<h4>On your side</h4>
+<ul>
+<li>Use one key per app or device, give it only the scopes it needs and the shortest expiry that works, so you can revoke one thing without breaking the rest.</li>
+<li>Keep keys in environment variables or secret stores. A key in frontend JavaScript, a mobile app bundle or a public repository is public.</li>
+<li>Your GitHub Pages site, Freecode previews and local or LAN dev pages may call the API directly (any other origin is deleted on first use), but anyone who can open that page can read a key that sits in it. For an app used by other people, put a small proxy of your own in front (see the last example in Examples) and give that proxy its own protection.</li>
+<li>Rotate at the first sign of trouble. Rotation revokes the old key in the same step.</li>
+<li>Rotating <span class="dev-inline-code">PRISMA_API_HMAC_SECRET</span> invalidates every key at once: create new keys afterwards.</li>
+</ul>
+<h4>Where a key works, and where it is deleted</h4>
+<p>Keys are deleted automatically the first moment they are used in an unsafe place. A normal request from a safe place keeps working.</p>
+<ul>
+<li><b>Works from servers and tools.</b> curl, Postman, Python, Node, a Cloudflare Worker, a Vercel or Netlify function and any other backend send no browser <span class="dev-inline-code">Origin</span>, so they are accepted.</li>
+<li><b>Works from local and owner pages.</b> <span class="dev-inline-code">file://</span> pages on your device, <span class="dev-inline-code">localhost</span>, <span class="dev-inline-code">127.0.0.1</span>, <span class="dev-inline-code">[::1]</span>, <span class="dev-inline-code">*.localhost</span>, local-network dev servers (<span class="dev-inline-code">10.x</span>, <span class="dev-inline-code">172.16-31.x</span>, <span class="dev-inline-code">192.168.x</span>, <span class="dev-inline-code">169.254.x</span>, IPv6 ULA / link-local and <span class="dev-inline-code">*.local</span> names), <span class="dev-inline-code">https://aaronpang496.github.io</span> and Freecode previews on <span class="dev-inline-code">freecode.page</span> / <span class="dev-inline-code">freecode.sh</span> are accepted.</li>
+<li><b>Deleted from other browser pages (<span class="dev-inline-code">foreign_origin</span>).</b> A call from any other origin is refused with <span class="dev-inline-code">401 key_revoked</span> and the key is deleted. That covers CodePen, JSFiddle, CodeSandbox, StackBlitz, Replit, GitHub Codespaces, Colab, any other GitHub Pages site, custom domains and browser extensions. The Worker cannot tell whether a project on a cloud IDE or custom domain is private, so every foreign origin counts as a public frontend. The same applies when a foreign <span class="dev-inline-code">Referer</span> is sent.</li>
+<li><b>Deleted when it appears in a URL (<span class="dev-inline-code">query_string</span>).</b> A full key in any query string or <span class="dev-inline-code">Referer</span> is deleted, even on the public <span class="dev-inline-code">/v1/models</span> and <span class="dev-inline-code">/v1/health</span> routes. On authenticated routes a <span class="dev-inline-code">?key=</span>, <span class="dev-inline-code">?api_key=</span>, <span class="dev-inline-code">?apikey=</span> or <span class="dev-inline-code">?token=</span> parameter also counts, and the call returns <span class="dev-inline-code">401 key_revoked</span>. Send the key in the <span class="dev-inline-code">Authorization: Bearer</span> header instead.</li>
+<li><b>Deleted when pasted into a request (<span class="dev-inline-code">in_body</span>).</b> If the key text appears in a POST body (for example inside a chat message), that key is deleted. Any other valid key pasted in a body is deleted too; the caller keeps working unless it pasted itself.</li>
+<li><b>Report an exposed key.</b> <span class="dev-inline-code">POST /api/dev/keys/revoke-exposed</span> with <span class="dev-inline-code">{"keys": "pf_live_..."}</span> deletes any valid key text you paste there.</li>
+<li><b>What it cannot see.</b> If a key is published in public code, someone can copy it and call the API from a server, which looks like any other backend. Auto-delete only catches browser origins, URL leaks and pasted key text, so never ship a key inside public frontend code.</li>
+</ul>
+<h4>CORS</h4>
+<p><span class="dev-inline-code">/v1/*</span> and <span class="dev-inline-code">/api/dev/*</span> answer cross-origin requests and preflight <span class="dev-inline-code">OPTIONS</span> with an allow-list of the <span class="dev-inline-code">Content-Type</span>, <span class="dev-inline-code">Authorization</span>, <span class="dev-inline-code">X-Prisma-Owner</span> and <span class="dev-inline-code">X-Prisma-Admin</span> headers. CORS only tells browsers what is allowed; it is not a substitute for keeping keys out of public code.</p>`;
+      }
+    },
+    {
+      id: 'errors', title: 'Errors', body: function () {
+        return `
+<p>Errors use one JSON envelope, on every route, in the style of OpenAI:</p>
+${devCodeBlock({
+  json: `{\n  "error": {\n    "message": "Human-readable explanation.",\n    "type": "invalid_request_error",\n    "param": "model",\n    "code": "unknown_model"\n  }\n}`
+})}
+<p><span class="dev-inline-code">type</span> is one of <span class="dev-inline-code">invalid_request_error</span>, <span class="dev-inline-code">authentication_error</span>, <span class="dev-inline-code">rate_limit_error</span>, <span class="dev-inline-code">not_found_error</span> or <span class="dev-inline-code">server_error</span>. <span class="dev-inline-code">param</span> names the field to fix when there is one, otherwise it is <span class="dev-inline-code">null</span>.</p>
+${devErrTable([
+  ['400', 'invalid_json', 'The request body was not valid JSON.'],
+  ['400', 'invalid_request', 'The body must be a JSON object with a messages array.'],
+  ['400', 'invalid_messages', 'messages is missing, empty, has a role other than system, user or assistant, or has content that is neither a string nor an array of parts.'],
+  ['400', 'too_many_messages', 'More than 60 messages in one request.'],
+  ['400', 'request_too_large', 'More than 32,000 characters of message content in one request.'],
+  ['400', 'unknown_model', 'The model field is not one of the four prisma/* aliases.'],
+  ['400', 'invalid_image', 'The image was empty, could not be decoded, was larger than 6 MB, or was a remote URL instead of a data: URL.'],
+  ['400', 'invalid_prompt', 'Image prompt missing or longer than 2000 characters.'],
+  ['400', 'invalid_query', 'Search query missing.'],
+  ['400', 'invalid_url', 'The url field is missing.'],
+  ['400', 'blocked_url', '/v1/read refused the URL: it is not public http or https, or it points at a private, local or blocked address.'],
+  ['401', 'invalid_key', 'No bearer key, a malformed key, or a key whose signature does not verify.'],
+  ['401', 'key_expired', 'The key is past its expiry date. Create a new key.'],
+  ['401', 'key_revoked', 'The key was revoked or rotated in the Developer page.'],
+  ['401', 'owner_required', 'No owner token on a /api/dev/keys/* call. The Developer page adds X-Prisma-Owner automatically.'],
+  ['403', 'not_owner', 'The key belongs to another browser. Keys can only be managed from the browser that created them.'],
+  ['403', 'scope_required', 'The key is valid but lacks the scope this request needs. The message lists the scopes the key has.'],
+  ['404', 'not_found', 'Unknown endpoint.'],
+  ['404', 'key_not_found', 'No key with that id exists on this Worker (admin routes).'],
+  ['405', 'method_not_allowed', 'Wrong HTTP method for the endpoint.'],
+  ['409', 'key_revoked / key_expired', 'Tried to rotate a key that is already revoked or expired (admin route).'],
+  ['429', 'daily_limit_reached', 'Today\'s limit for this key is used up. Resets at 00:00 UTC.'],
+  ['429', 'rate_limit_exceeded', 'The per-minute limit for this key is used up. Wait a few seconds.'],
+  ['500', 'internal_error', 'Unexpected failure inside the Worker. Safe to retry once.'],
+  ['500', 'kv_error', 'KV could not be read or written (admin routes). The key was not issued or revoked.'],
+  ['502', 'empty_reply', 'The model finished without sending any text. Retry.'],
+  ['502', 'no_model_available', 'No free chat model could answer right now (chat route).'],
+  ['502', 'image_failed', 'Every free image service failed. Retry shortly.'],
+  ['502', 'search_failed', 'Live search is unavailable right now.'],
+  ['502', 'read_failed', 'The page could not be read (timeout, network error or non-text content).'],
+  ['503', 'no_model_available', 'No free model could answer this code or think request right now.'],
+  ['503', 'api_not_configured', 'The Worker is missing the KV binding MODEL_STATS, or its signing secret could not be loaded from KV. The message says exactly what is missing.']
+])}
+<h4>Handling errors well</h4>
+<ul>
+<li>On <span class="dev-inline-code">429</span>, wait at least the <span class="dev-inline-code">Retry-After</span> seconds, then retry once; do not loop.</li>
+<li>On <span class="dev-inline-code">502</span> or <span class="dev-inline-code">503</span> with <span class="dev-inline-code">no_model_available</span>, retry once after a short pause: the chain moves on to the next free provider as soon as one recovers.</li>
+<li>On <span class="dev-inline-code">401 key_revoked</span> or <span class="dev-inline-code">key_expired</span>, stop retrying and create or rotate the key.</li>
+<li>In streams, watch for an <span class="dev-inline-code">error</span> chunk and treat it like a non-2xx response.</li>
+</ul>`;
+      }
+    },
+    {
+      id: 'examples', title: 'Examples', body: function () {
+        return `
+<h4>JavaScript: stream a chat reply (Node 18+, browsers, Workers)</h4>
+${devCodeBlock({
+  javascript: `async function streamChat(messages, onText, model = "prisma/chat") {\n  const res = await fetch("${chatUrl}", {\n    method: "POST",\n    headers: {\n      "Authorization": "Bearer " + KEY,\n      "Content-Type": "application/json"\n    },\n    body: JSON.stringify({ model, stream: true, messages })\n  });\n  if (!res.ok || !res.body) {\n    const err = await res.json().catch(() => null);\n    throw new Error(err && err.error ? err.error.message : "HTTP " + res.status);\n  }\n\n  const reader = res.body.getReader();\n  const decoder = new TextDecoder();\n  let buffer = "", full = "";\n\n  for (;;) {\n    const { value, done } = await reader.read();\n    if (done) break;\n    buffer += decoder.decode(value, { stream: true });\n    const lines = buffer.split("\\n");\n    buffer = lines.pop() || "";\n    for (const line of lines) {\n      const trimmed = line.trim();\n      if (!trimmed.startsWith("data:")) continue;\n      const payload = trimmed.slice(5).trim();\n      if (payload === "[DONE]") continue;\n      const chunk = JSON.parse(payload);\n      if (chunk.error) throw new Error(chunk.error.message);\n      const choice = chunk.choices && chunk.choices[0];\n      const delta = choice && choice.delta;\n      if (delta && delta.content) {\n        full += delta.content;\n        onText(delta.content, full);\n      }\n    }\n  }\n  return full;\n}\n\n// streamChat([{ role: "user", content: "Tell me a short story." }], (piece) => process.stdout.write(piece));`,
+  python: `import json, os, urllib.request\n\nBASE = "${B}"\nKEY = os.environ["PRISMA_KEY"]\n\ndef stream_chat(messages, model="prisma/chat"):\n    req = urllib.request.Request(\n        BASE + "/v1/chat/completions",\n        data=json.dumps({"model": model, "stream": True, "messages": messages}).encode(),\n        headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"},\n        method="POST",\n    )\n    with urllib.request.urlopen(req, timeout=180) as res:\n        for raw in res:\n            line = raw.decode("utf-8").strip()\n            if not line.startswith("data:"):\n                continue\n            payload = line[5:].strip()\n            if payload == "[DONE]":\n                break\n            chunk = json.loads(payload)\n            if "error" in chunk:\n                raise RuntimeError(chunk["error"]["message"])\n            delta = chunk["choices"][0].get("delta", {})\n            piece = delta.get("content", "")\n            if piece:\n                print(piece, end="", flush=True)\n    print()\n\nstream_chat([{"role": "user", "content": "Tell me a short story."}])`
+})}
+<h4>Python: a complete non-streaming helper (standard library only)</h4>
+${devCodeBlock({
+  python: `import json, os, urllib.error, urllib.request\n\nBASE = "${B}"\nKEY = os.environ["PRISMA_KEY"]\n\ndef ask(message, model="prisma/auto"):\n    body = {"model": model, "messages": [{"role": "user", "content": message}]}\n    req = urllib.request.Request(\n        BASE + "/v1/chat/completions",\n        data=json.dumps(body).encode(),\n        headers={"Authorization": "Bearer " + KEY, "Content-Type": "application/json"},\n        method="POST",\n    )\n    try:\n        with urllib.request.urlopen(req, timeout=180) as res:\n            data = json.loads(res.read().decode())\n    except urllib.error.HTTPError as err:\n        detail = json.loads(err.read().decode() or "{}")\n        raise RuntimeError(detail.get("error", {}).get("message", "HTTP %s" % err.code))\n    return data["choices"][0]["message"]["content"]\n\nif __name__ == "__main__":\n    print(ask("Give me three name ideas for a small bakery."))`
+})}
+<h4>Cloudflare Worker proxy: keep the key off the browser</h4>
+<p>If a web page needs to call Prisma, let a tiny Worker of your own hold the key and forward the request. Store the key as a secret on that Worker (for example <span class="dev-inline-code">PRISMA_KEY</span>). Remember that a proxy without its own protection lets anyone who finds it spend your key, so add a check that only your site may call it.</p>
+${devCodeBlock({
+  javascript: `// Your own Cloudflare Worker (separate from the Prisma Worker)\nexport default {\n  async fetch(request, env) {\n    const origin = request.headers.get("Origin") || "";\n    if (request.method !== "POST" || origin !== "https://your-site.example") {\n      return new Response("Forbidden", { status: 403 });\n    }\n    const body = await request.json();\n    // Only forward what you expect: no keys, no admin routes.\n    const payload = {\n      model: typeof body.model === "string" ? body.model : "prisma/auto",\n      stream: body.stream === true,\n      messages: Array.isArray(body.messages) ? body.messages : []\n    };\n    const upstream = await fetch("${chatUrl}", {\n      method: "POST",\n      headers: {\n        "Authorization": "Bearer " + env.PRISMA_KEY,\n        "Content-Type": "application/json"\n      },\n      body: JSON.stringify(payload)\n    });\n    return new Response(upstream.body, {\n      status: upstream.status,\n      headers: {\n        "Content-Type": upstream.headers.get("content-type") || "application/json",\n        "Access-Control-Allow-Origin": "https://your-site.example"\n      }\n    });\n  }\n};`
+})}
+<h4>Check a key and today's usage from the command line</h4>
+${devCodeBlock({
+  curl: `curl "${B}/v1/key" -H "Authorization: Bearer $PRISMA_KEY"\n\n# {"ok":true,"name":"Website backend","env":"live","scopes":["chat","code"],\n#  "rate":{"day":100,"rpm":10,"used_today":3,"remaining_today":97,"resets_at":"..."}, ...}`
+})}`;
+      }
+    },
+    {
+      id: 'faq', title: 'FAQ', body: function () {
+        return `
+<h4>Is it really free?</h4>
+<p>Yes. Every model behind the API is on a free tier, and the Developer Platform adds no charges. There is no billing, no card and no paid plan. The price is the shared free capacity, which is why keys have daily caps and a fair-use rule.</p>
+<h4>Why did my reply come from a different provider than last time?</h4>
+<p>Because the alias is a route, not a model. Free providers get rate limited, go into cooldown or fail; the Worker then uses the next one in the chain. Check <span class="dev-inline-code">prisma.provider</span> and <span class="dev-inline-code">prisma.model</span> in the response.</p>
+<h4>Can I get the token counts to be exact?</h4>
+<p>Not on the free chain: every provider counts tokens differently and several do not report usage on streamed replies. The API estimates tokens as characters divided by four and always marks the figures with <span class="dev-inline-code">usage_estimated: true</span>.</p>
+<h4>Why is there no temperature, max_tokens or tools field?</h4>
+<p>The Worker chooses sampling and output budgets per task so a request fits inside free-tier limits. Unknown fields are ignored rather than rejected, so an OpenAI-shaped client will not break.</p>
+<h4>Can I call it straight from a web page?</h4>
+<p>Technically yes, CORS allows it, but any key in a public page is readable by everyone. Use your own proxy (see Examples) or call the API from a server.</p>
+<h4>I lost my key. Can you show it again?</h4>
+<p>No, and that is deliberate. Only a record is stored on the Worker. Rotate the key in the API Keys tab: the old one is revoked immediately and a new one with the same settings is shown once.</p>
+<h4>What happens to my test keys?</h4>
+<p>They work like live keys against the same models, but they never allow more than 10 requests a day and 3 a minute. That makes them safe for demos and local development. Live keys allow up to 60 a day and 6 a minute.</p>
+<h4>Does the API keep my prompts?</h4>
+<p>No. Requests go to the free providers to be answered and the Worker does not store prompts or replies. Keys, revocations and daily counters are stored in the <span class="dev-inline-code">MODEL_STATS</span> KV namespace.</p>
+<h4>What if a reply is empty or fails?</h4>
+<p>An empty or broken stream is skipped and the next provider is tried inside the same request. If all of them fail you get a JSON error with code <span class="dev-inline-code">no_model_available</span>; retry once after a short pause.</p>
+<h4>Why is the Developer page not unlocking?</h4>
+<p>Key creation needs only the KV binding <span class="dev-inline-code">MODEL_STATS</span> on the Worker, with the current worker.js deployed. When something is missing, <span class="dev-inline-code">GET /api/dev/status</span> says exactly what. The setup list at the top of API Keys shows the same thing.</p>
+<h4>Is there an SDK?</h4>
+<p>No. The API is plain HTTPS JSON, so <span class="dev-inline-code">fetch</span>, <span class="dev-inline-code">curl</span>, Python's <span class="dev-inline-code">urllib</span> or any HTTP client works. An OpenAI client library configured with this base URL and a Prisma key will also work for basic chat, because the request and response shapes follow the same conventions.</p>`;
+      }
+    },
+    {
+      id: 'changelog', title: 'Changelog', body: function () {
+        return `
+<p><span class="dev-badge active">v0.2</span> <span class="dev-muted dev-small">26 December 2026</span></p>
+<h4>v0.2: safer keys, seasonal colours</h4>
+<ul>
+<li><b>Auto-delete in more places.</b> A full key in any URL query string or <span class="dev-inline-code">Referer</span> is now deleted even on the public <span class="dev-inline-code">/v1/models</span> and <span class="dev-inline-code">/v1/health</span> routes. Local-network dev servers (<span class="dev-inline-code">192.168.x.x</span>, <span class="dev-inline-code">10.x.x.x</span>, <span class="dev-inline-code">172.16-31.x.x</span>, <span class="dev-inline-code">*.local</span>, <span class="dev-inline-code">*.localhost</span>) and <span class="dev-inline-code">file://</span> pages work without being deleted; other browser origins are still deleted on first use.</li>
+<li><b>Developer page follows the season.</b> The API Keys, Endpoints and Docs tabs now use the same seasonal and festival colours as the chat background, in dark and light mode, and switch on their own when the date changes while the tab stays open.</li>
+</ul>
+<h4>v0.1: first release</h4>
+<ul>
+<li><b>Signed API keys.</b> Live <span class="dev-inline-code">pf_live_</span> and test <span class="dev-inline-code">pf_test_</span> keys, minted by the Worker with HMAC-SHA256. Per-key scopes (chat, code, vision, web, images), expiry after 7 or 30 days, daily and per-minute limits with no unlimited option, and a private mode flag.</li>
+<li><b>Key management.</b> Create, list, rotate and revoke from the Developer page. Each browser owns the keys it created through a private owner token (stored only as a hash on the Worker), and the signing secret never leaves Cloudflare.</li>
+<li><b>API routes.</b> <span class="dev-inline-code">POST /v1/chat/completions</span> (chat, code, think, auto-routing, server-sent streaming, vision, <span class="dev-inline-code">web: true</span>), <span class="dev-inline-code">GET /v1/models</span>, <span class="dev-inline-code">GET /v1/health</span>, <span class="dev-inline-code">GET /v1/key</span>, <span class="dev-inline-code">POST /v1/images/generations</span>, <span class="dev-inline-code">POST /v1/search</span> and <span class="dev-inline-code">POST /v1/read</span>.</li>
+<li><b>Developer page.</b> Three tabs: API Keys, Endpoints and Docs. This documentation, the live limit meter and the Try it box run against your real Worker.</li>
+<li><b>Model Observatory and Code Library.</b> Provider health is shared with the Observatory, and the Code Library keeps its existing samples, shelves, remix and submit flow unchanged.</li>
+<li><b>Seasonal look everywhere.</b> The Developer page follows the chat app's season and festival palette (spring, summer, autumn, winter, Lunar New Year, Mid-Autumn, Halloween, Christmas, New Year, Valentine's Day and Easter) and the day / night toggle, so its colours change with the date.</li>
+</ul>
+<h4>Not in v0.1</h4>
+<ul>
+<li>No billing, paid tiers or invoices.</li>
+<li>No account system: keys are tied to the browser that created them, not to user logins. Clearing site data loses access to old keys, so create a new one.</li>
+<li>No per-request provider or model pinning and no user-supplied provider keys.</li>
+<li>No guaranteed uptime: the API runs on free tiers and is provided as-is.</li>
+</ul>`;
+      }
+    }
+  ];
+}
+
+function devBuildDocs() {
+  var pane = $('devPaneDocs');
+  if (!pane) return;
+  if (!devState.docsBuilt) {
+    var sections = devDocSections();
+    var toc = '<div class="dev-toc-title">On this page</div>' + sections.map(function (s, i) {
+      return '<button type="button" class="dev-toc-btn" data-dev-goto="' + esc(s.id) + '"><span>' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' + esc(s.title) + '</button>';
+    }).join('');
+    var body = sections.map(function (s, i) {
+      return '<details class="dev-doc-sec" id="devDoc-' + esc(s.id) + '" data-dev-sec="' + esc(s.id) + '"' + (i === 0 ? ' open' : '') + '>'
+        + '<summary><span class="dev-doc-num">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' + esc(s.title) + '<i class="fa-solid fa-chevron-right dev-doc-chev" aria-hidden="true"></i></summary>'
+        + '<div class="dev-doc-body">' + s.body() + '</div></details>';
+    }).join('');
+    pane.innerHTML = '<div class="dev-docs-layout">'
+      + '<nav class="dev-toc" id="devDocsToc" aria-label="Documentation contents">' + toc + '</nav>'
+      + '<div class="dev-docs-main">'
+      + '<div class="dev-doc-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="devDocsSearch" type="search" placeholder="Search the docs: keys, streaming, vision, errors..." autocomplete="off" spellcheck="false" aria-label="Search the docs"></div>'
+      + '<div id="devTryHost">' + devTryHtml() + '</div>'
+      + '<div id="devDocsSections">' + body + '</div>'
+      + '<div class="dev-docs-empty" id="devDocsEmpty" hidden>No section matches that search. Try a shorter word like "stream", "scope", "429" or "vision".</div>'
+      + '</div></div>';
+    /* Plain-text index for the search box (tags removed, entities decoded). */
+    safe(function () {
+      var tmp = document.createElement('div');
+      var secs = pane.querySelectorAll('#devDocsSections .dev-doc-sec');
+      for (var i = 0; i < secs.length; i++) {
+        tmp.innerHTML = secs[i].innerHTML;
+        secs[i].setAttribute('data-dev-text', String(tmp.textContent || '').toLowerCase());
+      }
+    }, null);
+    devState.docsBuilt = true;
+  }
+  if (devState.tab === 'docs') safe(function () { devRefreshTry(); }, null);
+  if (devState.docsQuery) devFilterDocs(devState.docsQuery);
+}
+
+function devFilterDocs(q) {
+  devState.docsQuery = String(q || '').trim().toLowerCase();
+  var ql = devState.docsQuery;
+  var secs = document.querySelectorAll('#devDocsSections .dev-doc-sec');
+  var shown = 0;
+  for (var i = 0; i < secs.length; i++) {
+    var hay = String(secs[i].getAttribute('data-dev-text') || '');
+    var hit = !ql || hay.indexOf(ql) !== -1;
+    secs[i].classList.toggle('dev-doc-hidden', !hit);
+    if (hit) { shown++; if (ql) secs[i].open = true; }
+  }
+  var empty = $('devDocsEmpty');
+  if (empty) empty.hidden = shown > 0;
+  var tocBtns = document.querySelectorAll('#devDocsToc [data-dev-goto]');
+  for (var j = 0; j < tocBtns.length; j++) {
+    var id = 'devDoc-' + tocBtns[j].getAttribute('data-dev-goto');
+    var target = $(id);
+    tocBtns[j].hidden = !!(target && target.classList.contains('dev-doc-hidden'));
+  }
+}
+
+function devGoDoc(id) {
+  var sec = $('devDoc-' + id);
+  if (!sec) return;
+  sec.classList.remove('dev-doc-hidden');
+  sec.open = true;
+  sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  var tocBtns = document.querySelectorAll('#devDocsToc [data-dev-goto]');
+  for (var j = 0; j < tocBtns.length; j++) tocBtns[j].classList.toggle('active', tocBtns[j].getAttribute('data-dev-goto') === id);
+}
+
+/* ---------- delegated events inside #devPage ---------- */
+
+function devOnClick(e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var el;
+  if (t.closest('#devModal')) {
+    if ((el = t.closest('[data-dev-close]'))) { e.preventDefault(); devModalClose(); return; }
+    if ((el = t.closest('[data-dev-confirm]'))) {
+      e.preventDefault();
+      var cb = devState.confirmCb;
+      devModalClose();
+      if (typeof cb === 'function') cb();
+      return;
+    }
+    if ((el = t.closest('[data-dev-copy-key]'))) {
+      e.preventDefault();
+      var keyEl = $('devNewKey');
+      var keyTxt = String((keyEl && keyEl.textContent) || '');
+      if (keyTxt) devCopyText(keyTxt, 'API key copied to the clipboard');
+      return;
+    }
+    if ((el = t.closest('[data-dev-try-key]'))) {
+      e.preventDefault();
+      var kEl = $('devNewKey');
+      var kTxt = String((kEl && kEl.textContent) || '');
+      devModalClose();
+      if (!kTxt) return;
+      devState.tryKey = kTxt; devState.tryInfo = null; devState.tryOut = null; devState.tryKeyErr = '';
+      devSetTab('docs');
+      devRefreshTry();
+      safe(function () { if (!$('devTryKey')) return; devTryCheckKey(); }, null);
+      safe(function () { var tr = $('devTry'); if (tr && tr.scrollIntoView) tr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, null);
+      return;
+    }
+    if ((el = t.closest('[data-dev-env]'))) {
+      e.preventDefault();
+      var c = devCreateState();
+      var env = el.getAttribute('data-dev-env') === 'test' ? 'test' : 'live';
+      if (c.env !== env) { c.env = env; c.error = ''; }
+      devRenderCreateModal();
+      return;
+    }
+    if ((el = t.closest('[data-dev-preset]'))) {
+      e.preventDefault();
+      var cp = devCreateState();
+      cp.preset = el.getAttribute('data-dev-preset'); cp.error = '';
+      var pr = DEV_PRESETS.filter(function (x) { return x.id === cp.preset; })[0];
+      if (pr && cp.preset !== 'custom') { cp.day = pr.day; cp.rpm = pr.rpm; }
+      if (cp.preset === 'custom' && (!cp.day || cp.day > 60 || cp.day < 1)) { cp.day = 20; cp.rpm = 3; }
+      devRenderCreateModal();
+      return;
+    }
+    if ((el = t.closest('[data-dev-route]'))) {
+      e.preventDefault();
+      var cro = devCreateState();
+      cro.route = el.getAttribute('data-dev-route') === '1' ? 1 : 2; cro.error = '';
+      devRenderCreateModal();
+      return;
+    }
+    if ((el = t.closest('[data-dev-create]'))) { e.preventDefault(); devSubmitCreate(); return; }
+    if (t.closest('.dev-modal')) { /* click on the backdrop */ if (t.classList && t.classList.contains('dev-modal')) devModalClose(); }
+    return;
+  }
+  if ((el = t.closest('[data-dev-tab]'))) { devSetTab(el.getAttribute('data-dev-tab')); return; }
+  if ((el = t.closest('[data-dev-copy]'))) {
+    var block = el.closest('[data-dev-code]');
+    var codeEl = block && block.querySelector('code[data-dev-pane]:not([hidden])');
+    if (codeEl) {
+      devCopyText(String(codeEl.textContent || ''), 'Code copied to the clipboard');
+      var sp = el.querySelector('span'); if (sp) { sp.textContent = 'Copied'; setTimeout(function () { sp.textContent = 'Copy'; }, 1500); }
+    }
+    return;
+  }
+  if ((el = t.closest('[data-dev-lang]'))) {
+    var blk = el.closest('[data-dev-code]');
+    if (!blk) return;
+    var lang = el.getAttribute('data-dev-lang');
+    var tabs = blk.querySelectorAll('[data-dev-lang]');
+    for (var i = 0; i < tabs.length; i++) { var on = tabs[i] === el; tabs[i].classList.toggle('active', on); tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); }
+    var panes = blk.querySelectorAll('code[data-dev-pane]');
+    for (var j = 0; j < panes.length; j++) panes[j].hidden = panes[j].getAttribute('data-dev-pane') !== lang;
+    return;
+  }
+  if ((el = t.closest('[data-dev-goto]'))) { e.preventDefault(); devGoDoc(el.getAttribute('data-dev-goto')); return; }
+  if ((el = t.closest('[data-dev-retry-status]'))) {
+    e.preventDefault();
+    if (devState.statusBusy) return;
+    devLoadStatus().then(function () { if (!devState.statusErr) showToast('Worker setup re-checked'); });
+    return;
+  }
+  if ((el = t.closest('[data-dev-unlock]'))) { e.preventDefault(); devUnlock(false); return; }
+  if ((el = t.closest('[data-dev-lock]'))) { e.preventDefault(); devLock(); return; }
+  if ((el = t.closest('[data-dev-refresh-keys]'))) { e.preventDefault(); devRefreshKeys().then(function () { if (devState.unlocked) showToast('Key list refreshed'); }); return; }
+  if ((el = t.closest('[data-dev-new-key]'))) { e.preventDefault(); devOpenCreate(); return; }
+  if ((el = t.closest('[data-dev-revoke]'))) { e.preventDefault(); devOpenRevoke(el.getAttribute('data-dev-revoke')); return; }
+  if ((el = t.closest('[data-dev-rotate]'))) { e.preventDefault(); devOpenRotate(el.getAttribute('data-dev-rotate')); return; }
+  if ((el = t.closest('[data-dev-copy-base]'))) { e.preventDefault(); devCopyText(DEV_URL, 'Base URL copied to the clipboard'); return; }
+  if ((el = t.closest('[data-dev-health-refresh]'))) { e.preventDefault(); devLoadHealth(); return; }
+  if ((el = t.closest('[data-dev-try-check]'))) { e.preventDefault(); devTryCheckKey(); return; }
+  if ((el = t.closest('[data-dev-try-send]'))) { e.preventDefault(); devTrySend(); return; }
+  if ((el = t.closest('[data-dev-try-clear]'))) {
+    e.preventDefault();
+    devState.tryKey = ''; devState.tryInfo = null; devState.tryOut = null; devState.tryKeyErr = '';
+    devRefreshTry();
+    safe(function () { var k = $('devTryKey'); if (k) k.focus({ preventScroll: true }); }, null);
+    return;
+  }
+}
+
+function devOnInput(e) {
+  var t = e.target; if (!t || !t.id) return;
+  if (t.id === 'devKeyName') { var c = devState.create; if (c) c.name = String(t.value || '').slice(0, 48); return; }
+  if (t.id === 'devKeyDay') { var cd = devState.create; if (cd) cd.day = Number(t.value); return; }
+  if (t.id === 'devKeyRpm') { var cr = devState.create; if (cr) cr.rpm = Number(t.value); return; }
+  if (t.id === 'devTryKey') { devState.tryKey = String(t.value || '').trim(); return; }
+  if (t.id === 'devTryMsg') { devState.tryMsg = String(t.value || '').slice(0, 500); return; }
+  if (t.id === 'devDocsSearch') { devFilterDocs(t.value); return; }
+}
+
+function devOnChange(e) {
+  var t = e.target; if (!t) return;
+  if (t.id === 'devKeyExpiry') { var c = devState.create; if (c) { c.days = Number(t.value); c.error = ''; devRenderCreateModal(); } return; }
+  if (t.id === 'devKeyPreset') {
+    var cp = devState.create; if (!cp) return;
+    cp.preset = String(t.value || 'dev'); cp.error = '';
+    var pr = DEV_PRESETS.filter(function (x) { return x.id === cp.preset; })[0];
+    if (pr && cp.preset !== 'custom') { cp.day = pr.day; cp.rpm = pr.rpm; }
+    if (cp.preset === 'custom' && (!cp.day || cp.day < 1 || cp.day > 60)) { cp.day = 20; cp.rpm = 3; }
+    devRenderCreateModal();
+    return;
+  }
+  if (t.id === 'devKeyPrivate') { var cv = devState.create; if (cv) { cv.priv = !!t.checked; cv.error = ''; devRenderCreateModal(); } return; }
+  if (t.getAttribute && t.getAttribute('data-dev-scope') && t.type === 'checkbox') {
+    var cs = devState.create; if (!cs) return;
+    var sc = t.getAttribute('data-dev-scope');
+    var idx = cs.scopes.indexOf(sc);
+    if (t.checked && idx === -1) cs.scopes.push(sc);
+    if (!t.checked && idx !== -1) cs.scopes.splice(idx, 1);
+    cs.scopes = DEV_SCOPE_INFO.map(function (s) { return s.id; }).filter(function (id) { return cs.scopes.indexOf(id) !== -1; });
+    cs.error = '';
+    devRenderCreateModal();
+    return;
+  }
+}
+
+function devOnKeydown(e) {
+  var t = e.target;
+  if (e.key === 'Enter' && t && t.id === 'devAdminInput') { e.preventDefault(); devUnlock(false); return; }
+  if (e.key === 'Enter' && t && t.id === 'devKeyName') { e.preventDefault(); devSubmitCreate(); return; }
+  if (e.key === 'Enter' && t && t.id === 'devTryKey') { e.preventDefault(); devTryCheckKey(); return; }
+  if (e.key === 'Enter' && t && t.id === 'devTryMsg') { e.preventDefault(); devTrySend(); return; }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && t && t.getAttribute && t.getAttribute('data-dev-tab')) {
+    var i = DEV_TABS.indexOf(devState.tab);
+    var next = DEV_TABS[(i + (e.key === 'ArrowRight' ? 1 : DEV_TABS.length - 1)) % DEV_TABS.length];
+    devSetTab(next);
+    safe(function () { var b = document.querySelector('#devPage [data-dev-tab="' + next + '"]'); if (b) b.focus(); }, null);
+  }
+}
+
+(function initDevUi() {
+  var page = $('devPage');
+  if (!page) return;
+  if ($('sidebarDevBtn')) $('sidebarDevBtn').onclick = function () { openDev(); };
+  if ($('devBackBtn')) $('devBackBtn').onclick = closeDev;
+  page.addEventListener('click', devOnClick);
+  page.addEventListener('input', devOnInput);
+  page.addEventListener('change', devOnChange);
+  page.addEventListener('keydown', devOnKeydown);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!page.classList.contains('open')) return;
+    var m = $('devModal');
+    if (m && m.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); devModalClose(); return; }
+    e.preventDefault();
+    closeDev();
+  }, true);
+})();
+
+/* ---------- code blocks with language tabs ---------- */
+
+var DEV_CODE_LANGS = [['curl', 'curl'], ['javascript', 'JavaScript'], ['python', 'Python'], ['json', 'Response'], ['text', 'Text'], ['sse', 'Stream']];
+
+function devCodeBlock(samples) {
+  if (!samples) return '';
+  var tabs = [], panes = [];
+  for (var i = 0; i < DEV_CODE_LANGS.length; i++) {
+    var key = DEV_CODE_LANGS[i][0];
+    var raw = samples[key];
+    if (raw === undefined || raw === null || raw === '') continue;
+    var active = tabs.length === 0;
+    tabs.push('<button type="button" class="dev-code-tab' + (active ? ' active' : '') + '" data-dev-lang="' + key + '">' + DEV_CODE_LANGS[i][1] + '</button>');
+    panes.push('<pre class="dev-code-pre"' + (active ? '' : ' hidden') + '><code data-dev-pane="' + key + '"' + (active ? '' : ' hidden') + '>' + esc(String(raw)) + '</code></pre>');
+  }
+  if (!tabs.length) return '';
+  return '<div class="dev-code" data-dev-code><div class="dev-code-bar"><div class="dev-code-tabs">' + tabs.join('') + '</div>'
+    + '<button type="button" class="dev-code-copy" data-dev-copy><i class="fa-solid fa-copy" aria-hidden="true"></i> <span>Copy</span></button></div>'
+    + panes.join('') + '</div>';
+}
+
 /* ===== Model Observatory: live model health, charts, auto-switch =====
    Reads the Worker's /api/model-stats (falls back to action:"model_stats"),
    draws summary cards, latency / success / output / fallback charts and the
@@ -13290,6 +14996,128 @@ light: ['#f6fbf9','#e9f5f1','rgba(246,251,249,.98)','#e9f5f1','#cbe6dd','#ffffff
 /* Lunar New Year and Mid-Autumn dates: [new year month, day, mid-autumn month, day]. */
 var NF_LUNAR = { 2025: [1, 29, 10, 6], 2026: [2, 17, 9, 25], 2027: [2, 6, 9, 15], 2028: [1, 26, 10, 3], 2029: [2, 13, 9, 22], 2030: [2, 3, 9, 12], 2031: [1, 23, 10, 1], 2032: [2, 11, 9, 19], 2033: [1, 31, 9, 8] };
 var NF_EASTER = { 2025: [4, 20], 2026: [4, 5], 2027: [3, 28], 2028: [4, 16], 2029: [4, 1], 2030: [4, 21], 2031: [4, 13], 2032: [3, 28] };
+/* Developer page palette: derived from the active season / festival palette.
+   The first theme colours are [bg, sidebar, header, input, border, bubble, modal,
+   aurora 1-4, accent, title gradient 1-5]. */
+function nfPalRgb(v) {
+var s = String(v == null ? '' : v).trim();
+var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);
+if (m) {
+var h = m[1];
+if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(s);
+if (m) return [Math.round(Number(m[1])), Math.round(Number(m[2])), Math.round(Number(m[3]))];
+return [128, 128, 128];
+}
+function nfPalHex(rgb) {
+var h = '#';
+for (var i = 0; i < 3; i++) {
+var n = Math.max(0, Math.min(255, Math.round(rgb[i])));
+h += (n < 16 ? '0' : '') + n.toString(16);
+}
+return h;
+}
+function nfPalMix(a, b, t) {
+return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+function nfPalRgba(rgb, alpha) {
+return 'rgba(' + Math.round(rgb[0]) + ',' + Math.round(rgb[1]) + ',' + Math.round(rgb[2]) + ',' + alpha + ')';
+}
+function nfPalLum(rgb) {
+var c = [];
+for (var i = 0; i < 3; i++) {
+var v = Math.max(0, Math.min(255, rgb[i])) / 255;
+c[i] = v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+}
+return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function nfPalContrast(a, b) {
+var x = nfPalLum(a), y = nfPalLum(b);
+return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+/* Text colour for a filled accent button: whichever of near-black or white has
+   the better worst-case contrast across the two gradient stops. */
+function nfPalOnFill(fill, fill2) {
+var ink = [6, 17, 13], white = [255, 255, 255];
+var dark = Math.min(nfPalContrast(ink, fill), nfPalContrast(ink, fill2));
+var light = Math.min(nfPalContrast(white, fill), nfPalContrast(white, fill2));
+return dark >= light ? '#06110d' : '#ffffff';
+}
+function nfDevPalette(info, light) {
+var pal = light ? info.light : info.dark;
+function at(i) { return nfPalRgb(pal[i]); }
+var bg = at(0), input = at(3), border = at(4), modal = at(6), accentPal = at(11), text = at(12);
+var white = [255, 255, 255], black = [0, 0, 0];
+var panel = light ? white : modal;
+var panelHi = light ? white : nfPalMix(panel, text, 0.05);
+var panelLo = nfPalMix(panel, bg, light ? 0.45 : 0.32);
+var inset = light ? nfPalMix(bg, border, 0.45) : nfPalMix(bg, black, 0.36);
+var line = border;
+var line2 = nfPalMix(border, text, light ? 0.22 : 0.24);
+var muted = nfPalMix(text, bg, light ? 0.32 : 0.30);
+var dim = nfPalMix(text, bg, light ? 0.38 : 0.46);
+/* Fill colours: darker in light mode so white text stays readable. */
+var fill = light ? nfPalMix(accentPal, black, 0.30) : accentPal;
+var fill2 = light ? nfPalMix(accentPal, black, 0.42) : nfPalMix(accentPal, black, 0.20);
+var accentInk = light ? nfPalMix(accentPal, black, 0.30) : nfPalMix(accentPal, white, 0.34);
+var amber = light ? [180, 83, 9] : [251, 191, 36];
+var amberInk = light ? [146, 64, 14] : [253, 230, 138];
+var red = light ? [220, 38, 38] : [248, 113, 113];
+var redInk = light ? [153, 27, 27] : [254, 202, 202];
+var blue = light ? [3, 105, 161] : [125, 211, 252];
+var violet = light ? [109, 40, 217] : [196, 181, 253];
+return {
+'--dev-bg': nfPalHex(bg),
+'--dev-panel': nfPalHex(panel),
+'--dev-panel-2': nfPalHex(input),
+'--dev-panel-hi': nfPalHex(panelHi),
+'--dev-panel-lo': nfPalHex(panelLo),
+'--dev-inset': nfPalHex(inset),
+'--dev-line': nfPalHex(line),
+'--dev-line-2': nfPalHex(line2),
+'--dev-line-soft': nfPalRgba(line, 0.6),
+'--dev-text': nfPalHex(text),
+'--dev-body': nfPalHex(nfPalMix(text, accentPal, light ? 0.05 : 0.14)),
+'--dev-muted': nfPalHex(muted),
+'--dev-dim': nfPalHex(dim),
+'--dev-accent': nfPalHex(fill),
+'--dev-accent-2': nfPalHex(fill2),
+'--dev-accent-ink': nfPalHex(accentInk),
+'--dev-on-accent': nfPalOnFill(fill, fill2),
+'--dev-accent-soft': nfPalRgba(fill, 0.14),
+'--dev-accent-line': nfPalRgba(fill, 0.36),
+'--dev-accent-tint': nfPalRgba(fill, light ? 0.10 : 0.08),
+'--dev-glow-1': nfPalRgba(accentPal, light ? 0.10 : 0.18),
+'--dev-glow-2': nfPalRgba(accentPal, light ? 0.07 : 0.12),
+'--dev-glow-3': nfPalRgba(fill, light ? 0.14 : 0.13),
+'--dev-top-bg': nfPalRgba(bg, 0.94),
+'--dev-overlay': light ? 'rgba(15,23,42,.42)' : 'rgba(0,0,0,.74)',
+'--dev-shadow': light ? '0 14px 34px rgba(15,23,42,.10)' : '0 14px 34px rgba(0,0,0,.28)',
+'--dev-modal-shadow': light ? '0 30px 70px rgba(15,23,42,.22)' : '0 30px 70px rgba(0,0,0,.55)',
+'--dev-inset-soft': nfPalRgba(inset, 0.55),
+'--dev-inset-faint': nfPalRgba(inset, light ? 0.36 : 0.45),
+'--dev-toc-bg': nfPalRgba(panel, light ? 0.90 : 0.82),
+'--dev-code-bar': nfPalRgba(panelHi, light ? 0.85 : 0.70),
+'--dev-code-text': nfPalHex(nfPalMix(text, accentPal, light ? 0.02 : 0.10)),
+'--dev-shadow-acc-btn': '0 6px 18px ' + nfPalRgba(fill, 0.24),
+'--dev-amber': nfPalHex(amber),
+'--dev-amber-ink': nfPalHex(amberInk),
+'--dev-amber-bg': nfPalRgba(amber, light ? 0.10 : 0.08),
+'--dev-amber-line': nfPalRgba(amber, 0.36),
+'--dev-red': nfPalHex(red),
+'--dev-red-ink': nfPalHex(redInk),
+'--dev-red-bg': nfPalRgba(red, light ? 0.08 : 0.09),
+'--dev-red-line': nfPalRgba(red, 0.40),
+'--dev-blue': nfPalHex(blue),
+'--dev-blue-bg': nfPalRgba(blue, 0.12),
+'--dev-blue-line': nfPalRgba(blue, 0.32),
+'--dev-violet': nfPalHex(violet),
+'--dev-violet-bg': nfPalRgba(violet, 0.13),
+'--dev-violet-line': nfPalRgba(violet, 0.32)
+};
+}
 function nfSeasonInfo(d) {
 d = d || new Date();
 var y = d.getFullYear(), mo = d.getMonth() + 1, dy = d.getDate();
@@ -13328,10 +15156,23 @@ for (var i = 0; i < NF_PAL_KEYS.length; i++) {
 root.style.setProperty(NF_PAL_KEYS[i], pal[i]);
 body.style.setProperty(NF_PAL_KEYS[i], pal[i]);
 }
+var devPal = nfDevPalette(info, body.classList.contains('light'));
+for (var dk in devPal) {
+if (Object.prototype.hasOwnProperty.call(devPal, dk)) root.style.setProperty(dk, devPal[dk]);
+}
 root.setAttribute('data-nf-season', info.key);
 root.setAttribute('data-nf-theme', body.classList.contains('light') ? 'light' : 'dark');
 return info;
 }
+/* If the tab stays open across midnight or a festival starts, switch to the new
+   season on its own within 15 minutes (chat background and Developer page). */
+setInterval(function () {
+try {
+if (!document.body || !document.documentElement) return;
+var nowInfo = nfSeasonInfo();
+if (document.documentElement.getAttribute('data-nf-season') !== nowInfo.key) safe(nfApplySeason, null);
+} catch (e) {}
+}, 15 * 60 * 1000);
 
 /* ===== Tap a generated photo to download it ===== */
 async function nfDownloadImage(imgEl) {
