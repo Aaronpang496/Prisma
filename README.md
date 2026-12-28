@@ -2,7 +2,7 @@
 
 <a href="https://lounge.ai/@aaronpang496"><img src="https://lounge.ai/api/badge/aaronpang496" alt="Aaron Pang on AI Lounge" height="28"></a>
 
-A zero-backend AI coding studio, multi-provider model router, QA torture chamber, API key vending machine, and maximum-security HTML game arcade—held together by free-tier APIs, sheer paranoia, and a **$0.00** server budget 💸🔥🪦.
+A zero-backend AI coding studio, multi-provider model router, BYO-GPU QA torture chamber, API key vending machine, and maximum-security HTML game arcade—held together by free-tier APIs, sheer paranoia, and a **$0.00** server budget 💸🔥🪦.
 
 👉 **Launch it before the free routers unionize:** https://aaronpang496.github.io/Prisma/
 
@@ -18,7 +18,7 @@ Prisma AI is a completely static, zero-backend AI web studio and single-file HTM
 * **No database** 🗄️
 * **No "Start your 7-day free trial (credit card required)" jumpscare** 💳😱
 
-I do not want your email, I do not want your password, and I definitely cannot afford AWS. You open the URL, command an AI to build a game, watch it hallucinate 350 lines of deeply questionable JavaScript, force a robot intern to playtest it, and ship it straight to the arcade 🎮⚡.
+I do not want your email, I do not want your password, and I definitely cannot afford AWS. You open the URL, command an AI to build a game, watch it hallucinate 350 lines of deeply questionable JavaScript, force a robot intern to playtest it on **your own hardware**, and ship it straight to the arcade 🎮⚡.
 
 ---
 
@@ -47,15 +47,17 @@ Need to plug Prisma's Worker straight into your own apps, scripts, or cursed sid
 
 ---
 
-### 3. 🧪 Live Studio, Console & The AI QA Intern
+### 3. 🧪 Live Studio, Console & The BYO-GPU AI QA Intern
 
 Code on one side, live preview on the other, mild regret everywhere 👀💻.
 
 * 🖥️ **Instant Multi-File Studio:** Switch between **Preview** and **Code** with Restart, Fullscreen, Open in New Tab, Copy Code, Rename, Download, Delete, and **Fix with AI**—plus richer chat inputs (Web, GitHub, Take Photo, Photo Album, Upload File, Record Voice, Generate HD Image).
 * 📟 **Built-In Studio Console & Shame Badges:** Intercepts `console.log`, `console.info`, `console.warn`, `console.error`, and uncaught runtime crashes straight from the iframe. Watch `Uncaught TypeError: Cannot read properties of undefined` happen in glorious 4K without opening Chrome DevTools—plus a **Clear** button to erase the evidence and pretend it worked on the first try 🙈.
-* 🤖 **Headless Check & AI Test (Free QA Intern):** Test your game across **Tablet (`820×1180`)**, **Phone (`390×844`)**, and **Desktop (`1280×800`)** viewports!
-  * **Quick check (100% local):** Runs inside a hidden sandboxed frame tracking script errors, FPS, canvas pixels, input handlers, whether Space/tapping actually does anything, and main-thread freezes (>2s).
-  * **AI test (up to 20/day per browser):** Hands the telemetry to a free AI model that plays your game one move at a time (`tap`, `press`, `type`, `hover`, `wait`, `screenshot` via vision-described snapshots) and decides for itself when it's done. If a sandbox server is connected through the Worker, it upgrades to real headless Chromium (and reads `AGENTS.md` first!).
+* 🤖 **Headless Check & AI Test (Zero-Cloud QA Loop):** Platforms like Fly.io charge for compute time, Firecracker microVMs, and RAM—making server-side headless Chromium a fast track to bankruptcy on a $0.00 student budget. Moving the QA loop into a hidden, sandboxed `<iframe>` inside **your own browser tab** solves automated testing without spending a cent:
+  * 💸 **Zero Compute Cost & Infinite Horizontal Scaling:** Every visitor brings their own CPU and GPU. 1 player or 5,000 players running **Quick check** or **AI test** at once = still **$0.00** on my bill.
+  * ⚡ **Instant Startup Latency:** Cloud VMs and Chromium cold starts waste seconds; an in-tab sandboxed frame boots in milliseconds.
+  * 📊 **Rich Telemetry Without Heavy Video Streams:** Captures `requestAnimationFrame` FPS drops, main-thread freezes (>2s), console exceptions, canvas pixel state, and synthetic pointer/keyboard events (`tap`, `press`, `type`, `hover`, `wait`, `screenshot` via vision-described snapshots) across **Tablet (`820×1180`)**, **Phone (`390×844`)**, and **Desktop (`1280×800`)**.
+  * 🔌 **Opt-In Chromium Bridge:** Want real headless Chromium anyway? Wire up your own self-hosted sandbox server through the Worker (respecting `AGENTS.md` for multi-file projects). **AI test** is capped at **20 runs/day per browser** so free models don't revolt.
 
 ---
 
@@ -106,7 +108,7 @@ No backend database means your chats, custom memory, welcome questions, remixes,
 | :--- | :--- |
 | 🎨 **Frontend** | Vanilla HTML5, CSS3, JavaScript, and pure audacity (GitHub Pages) |
 | 🛡️ **Edge / Worker** | Cloudflare Workers + API Key Hub + Security Bouncer + GitHub API (`community.json` / `.html.txt`) |
-| 🧪 **QA & Bundling** | In-tab sandboxed headless harness + optional Chromium bridge + single-file HTML bundler |
+| 🧪 **QA & Bundling** | In-tab sandboxed `<iframe>` harness (zero Fly.io/Firecracker bill) + optional Chromium bridge + single-file HTML bundler |
 | 💾 **Persistence** | `localStorage`, manual `.json` backups, and optional private GitHub Gist sync |
 | 🤖 **Intelligence** | 40+ free & credit-based models trench-coated together to look like an enterprise SaaS product |
 
