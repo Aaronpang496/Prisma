@@ -3933,6 +3933,125 @@ var OLD_DEFAULT_LIB_URL = 'https://raw.githubusercontent.com/Aaronpang496/Neural
 var MAX_HISTORIES = 25;
 var MAX_MESSAGES_PER_CHAT = 200;
 
+/* ===== Bot check (Cloudflare Turnstile) =====
+   On only for the GitHub Pages site the Turnstile widget is registered for
+   (or with ?nfts=1 for testing). Every chat, picture and game-submission POST
+   to the Worker carries a fresh turnstile_token. If the script cannot load or
+   the check does not finish in time, the request still goes out without a
+   token and the Worker decides what to do. */
+var NF_TURNSTILE_SITE_KEY = '0x4AAAAAAHHPKxkzIH-KXNZF';
+var NF_TURNSTILE_ON = /(^|\.)aaronpang496\.github\.io$/i.test(location.hostname) || /[?&]nfts=1\b/.test(location.search);
+var nfTs = { script: null, widget: null, wait: null, timer: 0, queue: Promise.resolve(), last: '' };
+function nfTsLoad() {
+if (window.turnstile && typeof window.turnstile.render === 'function') return Promise.resolve(true);
+if (nfTs.script) return nfTs.script;
+nfTs.script = new Promise(function (resolve) {
+var done = false;
+var finish = function (v) { if (done) return; done = true; resolve(v); };
+var sc = document.createElement('script');
+sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+sc.async = true; sc.defer = true;
+sc.onload = function () { finish(!!(window.turnstile && window.turnstile.render)); };
+sc.onerror = function () { finish(false); };
+document.head.appendChild(sc);
+setTimeout(function () { finish(!!(window.turnstile && window.turnstile.render)); }, 6000);
+});
+return nfTs.script;
+}
+function nfTsDone(tok) {
+if (nfTs.timer) { clearTimeout(nfTs.timer); nfTs.timer = 0; }
+var w = nfTs.wait;
+nfTs.wait = null;
+if (w) w(String(tok || ''));
+}
+function nfTsFail(reason) {
+if (!nfTs.last) nfTs.last = reason;
+nfTsDone('');
+}
+function nfTsExec(ts, tries) {
+try { ts.execute(nfTs.widget); }
+catch (e) {
+/* The widget may still be starting up: one short retry, then give up. */
+if (tries > 0) { setTimeout(function () { nfTsExec(ts, tries - 1); }, 250); }
+else nfTsFail('error');
+}
+}
+function nfTsTake() {
+/* One fresh token, or '' when the widget cannot answer in time. Calls are
+   queued so two requests never share the same single-use token. */
+if (!NF_TURNSTILE_ON) return Promise.resolve('');
+var one = function () {
+return new Promise(function (resolve) {
+nfTs.last = '';
+nfTsLoad().then(function (ok) {
+if (!ok) { nfTs.last = 'load'; resolve(''); return; }
+var box = document.getElementById('nfTsBox');
+if (!box) {
+box = document.createElement('div');
+box.id = 'nfTsBox';
+box.style.cssText = 'position:fixed;right:12px;bottom:92px;z-index:2147483000;max-width:320px;';
+document.body.appendChild(box);
+}
+var ms = Number(window.__nfTsTimeoutMs) > 0 ? Number(window.__nfTsTimeoutMs) : 15000;
+nfTs.wait = resolve;
+nfTs.timer = setTimeout(function () { nfTsFail('timeout'); }, ms);
+try {
+var ts = window.turnstile;
+if (nfTs.widget === null || nfTs.widget === undefined) {
+nfTs.widget = ts.render(box, {
+sitekey: NF_TURNSTILE_SITE_KEY,
+appearance: 'interaction-only',
+execution: 'execute',
+callback: function (tok) { if (tok) nfTs.last = ''; nfTsDone(tok || ''); },
+'error-callback': function () { nfTsFail('error'); },
+'timeout-callback': function () { nfTsFail('timeout'); }
+});
+} else {
+try { ts.reset(nfTs.widget); } catch (e1) {}
+}
+nfTsExec(ts, 1);
+} catch (e) { nfTsFail('error'); }
+}).catch(function () { nfTsFail('error'); });
+});
+};
+var p = nfTs.queue.then(one, one);
+nfTs.queue = p.then(function () {}, function () {});
+return p;
+}
+function nfTsNeeded(j) {
+if (!j || typeof j !== 'object' || j.turnstile_token) return false;
+var act = typeof j.action === 'string' ? j.action.trim().toLowerCase() : '';
+return !act || act === 'image' || act === 'library_submit';
+}
+/* Every Worker POST that can spend model allowance or publish goes through
+   here: attach a Turnstile token to the JSON body when one is needed. */
+(function () {
+if (typeof window.fetch !== 'function') return;
+var nativeFetch = window.fetch.bind(window);
+window.fetch = function (input, init) {
+try {
+var url = typeof input === 'string' ? input : (input && input.url) || '';
+var method = String((init && init.method) || 'GET').toUpperCase();
+if (method === 'POST' && url.indexOf(WORKER_URL) === 0 && init && typeof init.body === 'string') {
+var j = null;
+try { j = JSON.parse(init.body); } catch (e) {}
+if (nfTsNeeded(j)) {
+return nfTsTake().then(function (tok) {
+if (!tok) return nativeFetch(input, init);
+j.turnstile_token = tok;
+var o = {};
+for (var k in init) o[k] = init[k];
+o.body = JSON.stringify(j);
+return nativeFetch(input, o);
+});
+}
+}
+} catch (e) {}
+return nativeFetch(input, init);
+};
+})();
+window.__nfTurnstile = { on: function () { return NF_TURNSTILE_ON; }, take: nfTsTake, last: function () { return nfTs.last; }, siteKey: NF_TURNSTILE_SITE_KEY };
+
 /* ===== Game Studio doctrine: the rules that separate a tech demo from a real game ===== */
 var GAME_DOCTRINE = [
 '[GAME STUDIO MODE]',
@@ -9923,6 +10042,16 @@ showToast('Cloudflare limit reached — answering with ' + (label || 'the Worker
 /* Cloudflare's own errors are cryptic; say what the user can actually do. */
 function friendlyWorkerError(msg, isImage) {
 var m = String(msg || '');
+/* Bot check refused and the widget on this page could not produce a token:
+   say which part failed instead of only "reload the page". */
+if (/bot check did not pass/i.test(m)) {
+var why = '';
+try { why = window.__nfTurnstile && window.__nfTurnstile.last ? window.__nfTurnstile.last() : ''; } catch (e) {}
+if (why === 'load') return 'The bot check script could not load on this page, so the request was refused. A content blocker or network filter may be blocking challenges.cloudflare.com. Reload the page and try again.';
+if (why === 'timeout') return 'The bot check did not finish in time, so the request was refused. Reload the page and try again.';
+if (why === 'error') return 'The bot check could not run on this page, so the request was refused. Reload the page and try again.';
+return 'The bot check did not pass. Reload the page and try again.';
+}
 /* Tolerate messages that still carry the HTTP wrapper or the Worker's JSON. */
 m = m.replace(/^Chatbox Worker error \d+:\s*/, '');
 if (/^(Coding|Thinking) is unavailable right now/i.test(m)) return m;
@@ -9998,7 +10127,7 @@ var libExternal = { url: '', at: 0, games: [], title: '', error: '', loading: fa
 /* Community shelf: games published through the Worker's library_submit action.
    community.json sits next to the public library.json in the same repo, and
    entries may only point at game files inside that repo. */
-var LIB_COMMUNITY_URL = 'https://raw.githubusercontent.com/Aaronpang496/NeuralForge/main/community.json';
+var LIB_COMMUNITY_URL = 'https://raw.githubusercontent.com/Aaronpang496/Prisma/main/community.json';
 var libCommunity = { url: '', at: 0, games: [], title: '', error: '', loading: false };
 var libSubMode = 'html';
 var libSubmitBusy = false;
